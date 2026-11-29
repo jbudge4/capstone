@@ -92,7 +92,43 @@ Adding assigned AI group improved fit modestly. Adjusted $R^2$ rose from `r spri
 
 ### 3. Model diagnostics
 
-I checked the residuals from Model 2. In the residuals-versus-fitted plot, the points were generally centred around zero, with a similar spread where most stories were concentrated. The smooth line dipped at the low end, where there were few stories. In the Q–Q plot, the points followed the reference line through most of the distribution, with some departure at the tails.
+I checked the residuals from Model 2. In the residuals-versus-fitted plot, the points were generally centred around zero, with a similar spread where most stories were concentrated. The smooth line dipped at the low end, where there were few stories (see [Figure 2](#figure-2)). In the Q–Q plot, the points followed the reference line through most of the distribution, with some departure at the tails (see [Figure 3](#figure-3)).
+
+::: {#figure-2}
+**Figure 2**
+
+*Residuals Versus Fitted Values for Model 2*
+
+```{r}
+#| label: model2-residuals-fitted
+#| echo: false
+#| fig-align: left
+#| fig-width: 6
+#| fig-height: 4
+#| fig-alt: Residuals scattered around zero, with a smoothed line that dips at the low end of the fitted values.
+plot_model2_diagnostics(1)
+```
+
+*Note.* Each dot represents one story. A residual is the observed novelty score minus the fitted score. The solid line shows the smoothed residual pattern, and the dotted line marks zero.
+:::
+
+::: {#figure-3}
+**Figure 3**
+
+*Normal Q–Q Plot for Model 2*
+
+```{r}
+#| label: model2-normal-qq
+#| echo: false
+#| fig-align: left
+#| fig-width: 6
+#| fig-height: 4
+#| fig-alt: Standardized residuals closely follow a diagonal reference line through the middle of the distribution, with some departure at the ends.
+plot_model2_diagnostics(2)
+```
+
+*Note.* The dotted line is the normal reference line. Points near the line are consistent with an approximately normal distribution of residuals.
+:::
 
 ### 4. Regression estimates and predicted novelty
 
@@ -100,6 +136,6 @@ I checked the residuals from Model 2. In the residuals-versus-fitted plot, the p
 
 - **Table 3. Regression estimates.** Report coefficients, 95% confidence intervals, and p-values for the model you use to explain the AI-group differences. Use the no-AI group as the reference.
 
-- **Figure 2. Predicted novelty across baseline creativity scores.** Put baseline creativity on the x-axis and predicted novelty on the y-axis. Draw one fitted line per AI group. Model 2 gives parallel lines, while Model 3 allows different slopes.
+- **Figure 4. Predicted novelty across baseline creativity scores.** Put baseline creativity on the x-axis and predicted novelty on the y-axis. Draw one fitted line per AI group. Model 2 gives parallel lines, while Model 3 allows different slopes.
 
 - End by answering the two questions in plain language. **Did novelty differ across the AI groups? Did the size of those differences vary with baseline creativity?** Explain the size and uncertainty of the estimates in novelty points.

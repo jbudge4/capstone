@@ -269,14 +269,42 @@ Table&nbsp;2: Fit and comparison of the three linear regression models
 </section>
 <section id="model-diagnostics" class="level3">
 <h3 class="anchored" data-anchor-id="model-diagnostics">3. Model diagnostics</h3>
-<p>I checked the residuals from Model 2. In the residuals-versus-fitted plot, the points were generally centred around zero, with a similar spread where most stories were concentrated. The smooth line dipped at the low end, where there were few stories. In the Q–Q plot, the points followed the reference line through most of the distribution, with some departure at the tails.</p>
+<p>I checked the residuals from Model 2. In the residuals-versus-fitted plot, the points were generally centred around zero, with a similar spread where most stories were concentrated. The smooth line dipped at the low end, where there were few stories (see <a href="#figure-2">Figure 2</a>). In the Q–Q plot, the points followed the reference line through most of the distribution, with some departure at the tails (see <a href="#figure-3">Figure 3</a>).</p>
+<div id="figure-2">
+<p><strong>Figure 2</strong></p>
+<p><em>Residuals Versus Fitted Values for Model 2</em></p>
+<div class="cell" data-layout-align="left">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-left">
+<figure class="figure">
+<p><img src="index_files/figure-html/model2-residuals-fitted-1.png" class="img-fluid quarto-figure quarto-figure-left figure-img" alt="Residuals scattered around zero, with a smoothed line that dips at the low end of the fitted values." width="576"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><em>Note.</em> Each dot represents one story. A residual is the observed novelty score minus the fitted score. The solid line shows the smoothed residual pattern, and the dotted line marks zero.</p>
+</div>
+<div id="figure-3">
+<p><strong>Figure 3</strong></p>
+<p><em>Normal Q–Q Plot for Model 2</em></p>
+<div class="cell" data-layout-align="left">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-left">
+<figure class="figure">
+<p><img src="index_files/figure-html/model2-normal-qq-1.png" class="img-fluid quarto-figure quarto-figure-left figure-img" alt="Standardized residuals closely follow a diagonal reference line through the middle of the distribution, with some departure at the ends." width="576"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><em>Note.</em> The dotted line is the normal reference line. Points near the line are consistent with an approximately normal distribution of residuals.</p>
+</div>
 </section>
 <section id="regression-estimates-and-predicted-novelty" class="level3">
 <h3 class="anchored" data-anchor-id="regression-estimates-and-predicted-novelty">4. Regression estimates and predicted novelty</h3>
 <p><strong>R chunks</strong> <code>parameter-table</code>, <code>figure-predicted-novelty</code></p>
 <ul>
 <li><p><strong>Table 3. Regression estimates.</strong> Report coefficients, 95% confidence intervals, and p-values for the model you use to explain the AI-group differences. Use the no-AI group as the reference.</p></li>
-<li><p><strong>Figure 2. Predicted novelty across baseline creativity scores.</strong> Put baseline creativity on the x-axis and predicted novelty on the y-axis. Draw one fitted line per AI group. Model 2 gives parallel lines, while Model 3 allows different slopes.</p></li>
+<li><p><strong>Figure 4. Predicted novelty across baseline creativity scores.</strong> Put baseline creativity on the x-axis and predicted novelty on the y-axis. Draw one fitted line per AI group. Model 2 gives parallel lines, while Model 3 allows different slopes.</p></li>
 <li><p>End by answering the two questions in plain language. <strong>Did novelty differ across the AI groups? Did the size of those differences vary with baseline creativity?</strong> Explain the size and uncertainty of the estimates in novelty points.</p></li>
 </ul>
 </section>

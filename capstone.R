@@ -84,5 +84,26 @@ model_comparison <- data.frame(
   p_value = c(NA, ai_group_test[["Pr(>F)"]][2], interaction_test[["Pr(>F)"]][2])
 )
 
-# Check Model 2 with the residuals-versus-fitted plot (1) and normal Q–Q plot (2).
-plot(model2, which = c(1, 2), ask = FALSE)
+# Part 3: use 1 for residuals versus fitted values and 2 for the normal Q–Q plot.
+plot_model2_diagnostics <- function(which_plot = c(1, 2)) {
+  old_margins <- par(mar = c(4, 4, 0.75, 0.75))
+  on.exit(par(old_margins))
+
+  plot(
+    model2,
+    which = which_plot,
+    caption = rep("", 6),
+    sub.caption = "",
+    id.n = 0,
+    pch = 16,
+    col = "grey35",
+    cex = 0.7,
+    las = 1,
+    bty = "l",
+    panel = function(x, y, ...) panel.smooth(x, y, col.smooth = "black", ...)
+  )
+}
+
+if (interactive()) {
+  plot_model2_diagnostics()
+}
