@@ -73,17 +73,21 @@ novelty_by_group
 
 ### 2. Sequential model comparison
 
-**R chunks** `fit-models`, `compare-models`
+I fit all three models using the same `r nrow(analysis_data)` stories. Each F-test in @tbl-model-comparison compares a model with the one immediately above it.
 
-**Table 2. Model fit and comparison.** Show adjusted \\(R\^2\\) for each model and the F-test for each step.
+```{r}
+#| label: tbl-model-comparison
+#| tbl-cap: Fit and comparison of the three linear regression models
+#| echo: false
+options(knitr.kable.NA = "—")
+knitr::kable(
+  model_comparison,
+  col.names = c("Model", "Adjusted R²", "Numerator df", "Denominator df", "F", "p"),
+  digits = c(0, 4, 0, 0, 2, 3)
+)
+```
 
-| Model | What the comparison tells you |
-|----|----|
-| **1. Baseline creativity** | Establishes how well baseline creativity alone explains story novelty. |
-| **2. Add assigned AI group** | Tests whether allowing different novelty levels across AI groups improves fit. |
-| **3. Add AI group × baseline creativity** | Tests whether allowing the groups to have different slopes improves fit. |
-
-Write one sentence per comparison, then explain which model you’ll use to summarize the AI-group differences.
+Adding assigned AI group improved fit modestly. Adjusted $R^2$ rose from `r sprintf("%.4f", model_comparison$adjusted_r2[1])` to `r sprintf("%.4f", model_comparison$adjusted_r2[2])`, and the comparison gave $p =$ `r sprintf("%.3f", model_comparison$p_value[2])`. Adding the interaction produced little further improvement ($p =$ `r sprintf("%.3f", model_comparison$p_value[3])`). I used Model 2 to summarize the AI-group differences because the comparison provided little evidence that the creativity slope varied across groups.
 
 ### 3. Model diagnostics
 

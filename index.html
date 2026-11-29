@@ -205,35 +205,67 @@ Figure&nbsp;1: Observed reader-rated novelty by assigned AI group. Each dot repr
 </section>
 <section id="sequential-model-comparison" class="level3">
 <h3 class="anchored" data-anchor-id="sequential-model-comparison">2. Sequential model comparison</h3>
-<p><strong>R chunks</strong> <code>fit-models</code>, <code>compare-models</code></p>
-<p><strong>Table 2. Model fit and comparison.</strong> Show adjusted \(R^2\) for each model and the F-test for each step.</p>
-<table class="caption-top table">
+<p>I fit all three models using the same 291 stories. Each F-test in <a href="#tbl-model-comparison" class="quarto-xref">Table&nbsp;2</a> compares a model with the one immediately above it.</p>
+<div class="cell">
+<div id="tbl-model-comparison" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-model-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: Fit and comparison of the three linear regression models
+</figcaption>
+<div aria-describedby="tbl-model-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
 <colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
+<col style="width: 32%">
+<col style="width: 15%">
+<col style="width: 17%">
+<col style="width: 19%">
+<col style="width: 6%">
+<col style="width: 7%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>Model</th>
-<th>What the comparison tells you</th>
+<th style="text-align: left;">Model</th>
+<th style="text-align: right;">Adjusted R²</th>
+<th style="text-align: right;">Numerator df</th>
+<th style="text-align: right;">Denominator df</th>
+<th style="text-align: right;">F</th>
+<th style="text-align: right;">p</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>1. Baseline creativity</strong></td>
-<td>Establishes how well baseline creativity alone explains story novelty.</td>
+<td style="text-align: left;">1. Baseline creativity</td>
+<td style="text-align: right;">0.0309</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
 </tr>
 <tr class="even">
-<td><strong>2. Add assigned AI group</strong></td>
-<td>Tests whether allowing different novelty levels across AI groups improves fit.</td>
+<td style="text-align: left;">2. Add assigned AI group</td>
+<td style="text-align: right;">0.0450</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">287</td>
+<td style="text-align: right;">3.12</td>
+<td style="text-align: right;">0.046</td>
 </tr>
 <tr class="odd">
-<td><strong>3. Add AI group × baseline creativity</strong></td>
-<td>Tests whether allowing the groups to have different slopes improves fit.</td>
+<td style="text-align: left;">3. Add interaction</td>
+<td style="text-align: right;">0.0452</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">285</td>
+<td style="text-align: right;">1.03</td>
+<td style="text-align: right;">0.357</td>
 </tr>
 </tbody>
 </table>
-<p>Write one sentence per comparison, then explain which model you’ll use to summarize the AI-group differences.</p>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Adding assigned AI group improved fit modestly. Adjusted <span class="math inline">\(R^2\)</span> rose from 0.0309 to 0.0450, and the comparison gave <span class="math inline">\(p =\)</span> 0.046. Adding the interaction produced little further improvement (<span class="math inline">\(p =\)</span> 0.357). I used Model 2 to summarize the AI-group differences because the comparison provided little evidence that the creativity slope varied across groups.</p>
 </section>
 <section id="model-diagnostics" class="level3">
 <h3 class="anchored" data-anchor-id="model-diagnostics">3. Model diagnostics</h3>

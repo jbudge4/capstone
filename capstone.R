@@ -60,3 +60,26 @@ novelty_by_group <- ggplot(analysis_data, aes(x = ai_group, y = novelty)) +
   ) +
   theme_minimal(base_size = 12) +
   theme(panel.grid.major.x = element_blank(), panel.grid.minor = element_blank())
+
+# Fit the three models to the same stories, adding one term at each step.
+model1 <- lm(novelty ~ baseline_creativity, data = analysis_data)
+model2 <- lm(novelty ~ baseline_creativity + ai_group, data = analysis_data)
+model3 <- lm(novelty ~ baseline_creativity * ai_group, data = analysis_data)
+
+# Compare each model with the one immediately before it.
+ai_group_test <- anova(model1, model2)
+interaction_test <- anova(model2, model3)
+
+# Table 2: the second row of each F-test contains the comparison.
+model_comparison <- data.frame(
+  model = c("1. Baseline creativity", "2. Add assigned AI group", "3. Add interaction"),
+  adjusted_r2 = c(
+    summary(model1)$adj.r.squared,
+    summary(model2)$adj.r.squared,
+    summary(model3)$adj.r.squared
+  ),
+  df1 = c(NA, ai_group_test$Df[2], interaction_test$Df[2]),
+  df2 = c(NA, ai_group_test$Res.Df[2], interaction_test$Res.Df[2]),
+  f_value = c(NA, ai_group_test$F[2], interaction_test$F[2]),
+  p_value = c(NA, ai_group_test[["Pr(>F)"]][2], interaction_test[["Pr(>F)"]][2])
+)
