@@ -36,6 +36,7 @@ I will compare the nested models using F-tests and adjusted $R^2$. I will check 
 ```{r}
 #| label: load-capstone-analysis
 #| include: false
+#| fig-keep: none
 source("capstone.R")
 ```
 
@@ -91,9 +92,7 @@ Adding assigned AI group improved fit modestly. Adjusted $R^2$ rose from `r spri
 
 ### 3. Model diagnostics
 
-**R chunk** `check-diagnostics`
-
-Check the residual-versus-fitted plot for curvature or uneven spread and the Q–Q plot for major departures from normality. Summarize what you see in two or three sentences.
+I checked the residuals from Model 2. In the residuals-versus-fitted plot, the points were generally centred around zero, with a similar spread where most stories were concentrated. The smooth line dipped at the low end, where there were few stories. In the Q–Q plot, the points followed the reference line through most of the distribution, with some departure at the tails.
 
 ### 4. Regression estimates and predicted novelty
 

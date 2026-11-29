@@ -83,3 +83,6 @@ model_comparison <- data.frame(
   f_value = c(NA, ai_group_test$F[2], interaction_test$F[2]),
   p_value = c(NA, ai_group_test[["Pr(>F)"]][2], interaction_test[["Pr(>F)"]][2])
 )
+
+# Check Model 2 with the residuals-versus-fitted plot (1) and normal Q–Q plot (2).
+plot(model2, which = c(1, 2), ask = FALSE)
