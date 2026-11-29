@@ -29,7 +29,7 @@ Writers were randomly assigned to receive no AI suggestions, access to one sugge
 
 **Analytical strategy.** I will first regress average story novelty on baseline creativity to establish a benchmark. Next, I will add assigned AI access as a categorical predictor, with no AI as the reference group, to test whether novelty differs across groups. I will then add the interaction between AI access and baseline creativity to test whether those group differences vary with creativity scores.
 
-I will compare the nested models using F-tests and adjusted $R^2$. I will check the residual-versus-fitted and Q–Q plots and use the fitted lines to interpret how novelty varies across AI groups and baseline creativity scores.
+I will compare the nested models using F-tests, adjusted $R^2$, AIC, and BIC. Lower AIC and BIC values indicate a better balance of fit and model complexity. I will check the spread of residuals across fitted scores and use a normal Q–Q plot to assess approximate normality. I will use the fitted lines to interpret how novelty varies across AI groups and baseline creativity scores.
 
 ## Results
 
@@ -83,37 +83,21 @@ I fit all three models using the same `r nrow(analysis_data)` stories. Each F-te
 options(knitr.kable.NA = "—")
 knitr::kable(
   model_comparison,
-  col.names = c("Model", "Adjusted R²", "Numerator df", "Denominator df", "F", "p"),
-  digits = c(0, 4, 0, 0, 2, 3)
+  col.names = c("Model", "Adjusted R²", "AIC", "BIC", "Numerator df", "Denominator df", "F", "p"),
+  digits = c(0, 4, 2, 2, 0, 0, 2, 3)
 )
 ```
 
-Adding assigned AI group improved fit modestly. Adjusted $R^2$ rose from `r sprintf("%.4f", model_comparison$adjusted_r2[1])` to `r sprintf("%.4f", model_comparison$adjusted_r2[2])`, and the comparison gave $p =$ `r sprintf("%.3f", model_comparison$p_value[2])`. Adding the interaction produced little further improvement ($p =$ `r sprintf("%.3f", model_comparison$p_value[3])`). I used Model 2 to summarize the AI-group differences because the comparison provided little evidence that the creativity slope varied across groups.
+Adding assigned AI group improved fit modestly. Adjusted $R^2$ rose from `r sprintf("%.4f", model_comparison$adjusted_r2[1])` to `r sprintf("%.4f", model_comparison$adjusted_r2[2])`, and the comparison gave $p =$ `r sprintf("%.3f", model_comparison$p_value[2])`. Adding the interaction produced little further improvement ($p =$ `r sprintf("%.3f", model_comparison$p_value[3])`).
+
+AIC favoured Model 2. BIC penalized the additional terms more heavily and favoured Model 1. Both criteria ranked Model 2 ahead of Model 3. I used Model 2 to estimate the AI-group differences because they were the focus of the research question and the interaction comparison provided little evidence for different slopes.
 
 ### 3. Model diagnostics
 
-I checked the residuals from Model 2. In the residuals-versus-fitted plot, the points were generally centred around zero, with a similar spread where most stories were concentrated. The smooth line dipped at the low end, where there were few stories (see [Figure 2](#figure-2)). In the Q–Q plot, the points followed the reference line through most of the distribution, with some departure at the tails (see [Figure 3](#figure-3)).
+For Model 2, the residuals had a similar spread across the range containing most fitted scores. In the normal Q–Q plot, the points followed the reference line through most of the distribution, with some departure at the tails. This suggested that the residuals were approximately normal (see [Figure 2](#figure-2)).
 
 ::: {#figure-2}
 **Figure 2**
-
-*Residuals Versus Fitted Values for Model 2*
-
-```{r}
-#| label: model2-residuals-fitted
-#| echo: false
-#| fig-align: left
-#| fig-width: 6
-#| fig-height: 4
-#| fig-alt: Residuals scattered around zero, with a smoothed line that dips at the low end of the fitted values.
-plot_model2_diagnostics(1)
-```
-
-*Note.* Each dot represents one story. A residual is the observed novelty score minus the fitted score. The solid line shows the smoothed residual pattern, and the dotted line marks zero.
-:::
-
-::: {#figure-3}
-**Figure 3**
 
 *Normal Q–Q Plot for Model 2*
 
@@ -124,7 +108,7 @@ plot_model2_diagnostics(1)
 #| fig-width: 6
 #| fig-height: 4
 #| fig-alt: Standardized residuals closely follow a diagonal reference line through the middle of the distribution, with some departure at the ends.
-plot_model2_diagnostics(2)
+plot_model2_qq()
 ```
 
 *Note.* The dotted line is the normal reference line. Points near the line are consistent with an approximately normal distribution of residuals.
@@ -132,10 +116,37 @@ plot_model2_diagnostics(2)
 
 ### 4. Regression estimates and predicted novelty
 
-**R chunks** `parameter-table`, `figure-predicted-novelty`
+@tbl-model-estimates shows the estimates from Model 2, with the no-AI group as the reference.
 
-- **Table 3. Regression estimates.** Report coefficients, 95% confidence intervals, and p-values for the model you use to explain the AI-group differences. Use the no-AI group as the reference.
+```{r}
+#| label: tbl-model-estimates
+#| tbl-cap: Regression estimates for Model 2
+#| echo: false
+knitr::kable(
+  model2_estimates,
+  col.names = c("Predictor", "Estimate", "95% CI lower", "95% CI upper", "p"),
+  digits = 3
+)
+```
 
-- **Figure 4. Predicted novelty across baseline creativity scores.** Put baseline creativity on the x-axis and predicted novelty on the y-axis. Draw one fitted line per AI group. Model 2 gives parallel lines, while Model 3 allows different slopes.
+At the same baseline creativity score, the one-idea group was estimated to score `r sprintf("%.2f", model2_estimates$estimate[3])` novelty points higher than the no-AI group. The up-to-five-ideas group was estimated to score `r sprintf("%.2f", model2_estimates$estimate[4])` points higher. The 95% confidence interval included zero for the one-idea comparison and was entirely above zero for the up-to-five-ideas comparison.
 
-- End by answering the two questions in plain language. **Did novelty differ across the AI groups? Did the size of those differences vary with baseline creativity?** Explain the size and uncertainty of the estimates in novelty points.
+Across the three groups, a 10-point higher baseline creativity score was associated with `r sprintf("%.2f", 10 * model2_estimates$estimate[2])` points higher predicted novelty. The earlier model comparison provided little evidence that the AI-group differences varied with baseline creativity. [Figure 3](#figure-3) shows the predicted scores from the shared-slope model.
+
+::: {#figure-3}
+**Figure 3**
+
+*Predicted Story Novelty by Baseline Creativity and Assigned AI Access*
+
+```{r}
+#| label: model2-predicted-novelty
+#| echo: false
+#| fig-align: left
+#| fig-width: 7
+#| fig-height: 4.5
+#| fig-alt: Three parallel lines show higher predicted novelty at higher baseline creativity scores. At the same creativity score, the up-to-five-ideas group has the highest predicted novelty, followed by the one-idea and no-AI groups.
+predicted_novelty_plot
+```
+
+*Note.* Each line spans the observed baseline creativity scores for its assigned group. Model 2 estimates a common slope, so the vertical gaps between the groups are constant.
+:::

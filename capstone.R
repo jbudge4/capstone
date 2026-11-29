@@ -78,20 +78,23 @@ model_comparison <- data.frame(
     summary(model2)$adj.r.squared,
     summary(model3)$adj.r.squared
   ),
+  aic = c(AIC(model1), AIC(model2), AIC(model3)),
+  bic = c(BIC(model1), BIC(model2), BIC(model3)),
   df1 = c(NA, ai_group_test$Df[2], interaction_test$Df[2]),
   df2 = c(NA, ai_group_test$Res.Df[2], interaction_test$Res.Df[2]),
   f_value = c(NA, ai_group_test$F[2], interaction_test$F[2]),
   p_value = c(NA, ai_group_test[["Pr(>F)"]][2], interaction_test[["Pr(>F)"]][2])
 )
 
-# Part 3: use 1 for residuals versus fitted values and 2 for the normal Q–Q plot.
-plot_model2_diagnostics <- function(which_plot = c(1, 2)) {
+# Part 3: use plot(model2, which = 1) to revisit the residual spread check.
+# The normal Q–Q plot is the diagnostic figure in the report.
+plot_model2_qq <- function() {
   old_margins <- par(mar = c(4, 4, 0.75, 0.75))
   on.exit(par(old_margins))
 
   plot(
     model2,
-    which = which_plot,
+    which = 2,
     caption = rep("", 6),
     sub.caption = "",
     id.n = 0,
@@ -99,11 +102,42 @@ plot_model2_diagnostics <- function(which_plot = c(1, 2)) {
     col = "grey35",
     cex = 0.7,
     las = 1,
-    bty = "l",
-    panel = function(x, y, ...) panel.smooth(x, y, col.smooth = "black", ...)
+    bty = "l"
   )
 }
 
 if (interactive()) {
-  plot_model2_diagnostics()
+  plot_model2_qq()
 }
+
+# Table 3: coefficients and confidence intervals from the selected model.
+model2_coefficients <- coef(summary(model2))
+model2_intervals <- confint(model2)
+model2_estimates <- data.frame(
+  term = c(
+    "Intercept", "Baseline creativity",
+    "One AI idea vs. no AI", "Up to five AI ideas vs. no AI"
+  ),
+  estimate = model2_coefficients[, "Estimate"],
+  lower_95 = model2_intervals[, 1],
+  upper_95 = model2_intervals[, 2],
+  p_value = model2_coefficients[, "Pr(>|t|)"],
+  row.names = NULL
+)
+
+# Figure 3: plot Model 2's fitted score for each story by assigned AI group.
+model2_predictions <- analysis_data |>
+  mutate(predicted_novelty = fitted(model2))
+
+predicted_novelty_plot <- ggplot(
+  model2_predictions,
+  aes(x = baseline_creativity, y = predicted_novelty, linetype = ai_group)
+) +
+  geom_line(linewidth = 0.9) +
+  labs(
+    x = "Baseline creativity (DAT score)",
+    y = "Predicted novelty (points)",
+    linetype = "Assigned AI access"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(legend.position = "bottom", panel.grid.minor = element_blank())
