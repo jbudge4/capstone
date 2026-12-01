@@ -1,0 +1,88 @@
+references:
+  - id: anderson2024
+    type: chapter
+    author:
+      - {family: Anderson, given: Barrett R.}
+      - {family: Shah, given: Jash Hemant}
+      - {family: Kreminski, given: Max}
+    issued: {date-parts: [[2024]]}
+    title: Homogenization effects of large language models on human creative ideation
+    container-title: Proceedings of the 16th Conference on Creativity & Cognition
+    page: 413-425
+    publisher: Association for Computing Machinery
+    DOI: 10.1145/3635636.3656204
+  - id: brynjolfsson2025
+    type: article-journal
+    author:
+      - {family: Brynjolfsson, given: Erik}
+      - {family: Li, given: Danielle}
+      - {family: Raymond, given: Lindsey}
+    issued: {date-parts: [[2025]]}
+    title: Generative AI at work
+    container-title: The Quarterly Journal of Economics
+    volume: 140
+    issue: 2
+    page: 889-942
+    DOI: 10.1093/qje/qjae044
+  - id: doshi2024
+    type: article-journal
+    author:
+      - {family: Doshi, given: Anil R.}
+      - {family: Hauser, given: Oliver P.}
+    issued: {date-parts: [[2024]]}
+    title: Generative AI enhances individual creativity but reduces the collective diversity of novel content
+    container-title: Science Advances
+    volume: 10
+    issue: 28
+    number: eadn5290
+    DOI: 10.1126/sciadv.adn5290
+  - id: doshi2024-data
+    type: dataset
+    author:
+      - {family: Doshi, given: Anil R.}
+      - {family: Hauser, given: Oliver P.}
+    issued: {date-parts: [[2024]]}
+    title: Generative AI enhances individual creativity but reduces the collective diversity of novel content
+    publisher: Dryad
+    DOI: 10.5061/dryad.qfttdz0pm
+  - id: noy2023
+    type: article-journal
+    author:
+      - {family: Noy, given: Shakked}
+      - {family: Zhang, given: Whitney}
+    issued: {date-parts: [[2023]]}
+    title: Experimental evidence on the productivity effects of generative artificial intelligence
+    container-title: Science
+    volume: 381
+    issue: 6654
+    page: 187-192
+    DOI: 10.1126/science.adh2586
+  - id: olson2021
+    type: article-journal
+    author:
+      - {family: Olson, given: Jay A.}
+      - {family: Nahas, given: Johnny}
+      - {family: Chmoulevitch, given: Denis}
+      - {family: Cropper, given: Simon J.}
+      - {family: Webb, given: Margaret E.}
+    issued: {date-parts: [[2021]]}
+    title: Naming unrelated words predicts creativity
+    container-title: Proceedings of the National Academy of Sciences
+    volume: 118
+    issue: 25
+    number: e2022340118
+    DOI: 10.1073/pnas.2022340118
+  - id: wadinambiarachchi2024
+    type: chapter
+    author:
+      - {family: Wadinambiarachchi, given: Samangi}
+      - {family: Kelly, given: Ryan M.}
+      - {family: Pareek, given: Saumya}
+      - {family: Zhou, given: Qiushi}
+      - {family: Velloso, given: Eduardo}
+    issued: {date-parts: [[2024]]}
+    title: The effects of generative AI on design fixation and divergent thinking
+    container-title: Proceedings of the 2024 CHI Conference on Human Factors in Computing Systems
+    page: 1-18
+    publisher: Association for Computing Machinery
+    DOI: 10.1145/3613904.3642919

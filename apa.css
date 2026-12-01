@@ -1,0 +1,25 @@
+/* APA headings and byline for the HTML report. Quarto formats the references. */
+#title-block-header,
+main.content > section.level2 > h2 {
+  text-align: center;
+}
+
+#title-block-header.quarto-title-block.default .quarto-title-meta {
+  display: block;
+}
+
+.quarto-title-meta-heading {
+  display: none;
+}
+
+main.content > section.level2 > h2 {
+  border-bottom: 0;
+}
+
+.apa-display .gt_table {
+  margin-left: 0;
+}
+
+.apa-display .gt_row {
+  border-top: 0 !important;
+}

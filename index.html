@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.19">
+<meta name="generator" content="quarto-1.10.18">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -27,7 +27,27 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="index_files/libs/clipboard/clipboard.min.js"></script>
@@ -37,41 +57,13 @@ ul.task-list li input[type="checkbox"] {
 <script src="index_files/libs/quarto-html/tippy.umd.min.js"></script>
 <script src="index_files/libs/quarto-html/anchor.min.js"></script>
 <link href="index_files/libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="index_files/libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="index_files/libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="index_files/libs/bootstrap/bootstrap.min.js"></script>
 <link href="index_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="index_files/libs/bootstrap/bootstrap-917079515d91bccb85b543faf8aa8bb6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
-<script type="text/javascript">
-const typesetMath = (el) => {
-  if (window.MathJax) {
-    // MathJax Typeset
-    window.MathJax.typeset([el]);
-  } else if (window.katex) {
-    // KaTeX Render
-    var mathElements = el.getElementsByClassName("math");
-    var macros = [];
-    for (var i = 0; i < mathElements.length; i++) {
-      var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
-        window.katex.render(texText.data, mathElements[i], {
-          displayMode: mathElements[i].classList.contains('display'),
-          throwOnError: false,
-          macros: macros,
-          fleqn: false
-        });
-      }
-    }
-  }
-}
-window.Quarto = {
-  typesetMath
-};
-</script>
-
+<link rel="stylesheet" href="apa.css">
 </head>
 
 <body class="fullcontent quarto-light">
@@ -105,278 +97,1656 @@ window.Quarto = {
 </header>
 
 
-<section id="introduction" class="level2">
-<h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
-<p>Generative AI can shape a story before the writer has drafted a sentence. A suggested premise can give a writer somewhere to start, especially when coming up with an idea is the hardest part. That same suggestion can also steer the writer toward a plot they might otherwise have overlooked or moved away from. In a randomized experiment on professional writing tasks, access to ChatGPT improved the average quality of written work and narrowed performance differences between participants. This raises a related question for creative writing: does AI help writers produce more novel stories, and who benefits most from that help? <a href="https://doi.org/10.1126/science.adh2586">Noy &amp; Zhang, 2023</a></p>
-<p>Doshi and Hauser (2024) explored this question by randomly assigning writers to one of three conditions while they wrote an eight-sentence adventure story. Writers had no access to AI ideas, access to one idea, or access to up to five ideas. Those offered ideas could choose whether to request them. Independent readers then rated each story before learning about AI involvement. The original study found that access to AI ideas improved reader-rated novelty, with larger estimated gains among writers who scored lower on a creativity task completed before the writing exercise. <a href="https://doi.org/10.1126/sciadv.adn5290">Doshi &amp; Hauser, 2024</a></p>
-<p>Whether the benefit varies across writers matters because an average improvement can hide very different experiences. If access to AI helps writers with lower baseline creativity scores more, it may narrow differences in how novel readers find their stories. One possible explanation is that writers who already generate a wide range of ideas have less to gain from an additional starting point. Understanding who benefits can help clarify when offering AI-generated ideas is likely to make a meaningful difference in a writing task.</p>
-<p>In this reanalysis, I ask two questions. <strong>Does offering AI-generated ideas change how novel readers find a story? Does that effect vary with the writer’s baseline creativity?</strong> The outcome is each story’s average novelty score, which reflects how novel, original, and unusual readers judged it to be. Baseline creativity was measured before the writing task using the Divergent Association Task, in which writers listed ten words that were as different from one another as possible. <a href="https://doi.org/10.1126/sciadv.adn5290">Doshi &amp; Hauser, 2024</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/34140408/">Olson et al., 2021</a></p>
-<p>Based on the original findings, I expect stories from writers offered AI ideas to receive higher novelty ratings on average. I also expect the difference between the AI-access and no-AI groups to be larger at lower baseline creativity scores.</p>
+<p>Generative AI can give writers a starting point before they have drafted a sentence. In a randomized experiment on professional writing, access to ChatGPT improved the quality of written work and narrowed performance differences between participants <span class="citation" data-cites="noy2023">(<a href="#ref-noy2023" role="doc-biblioref">Noy &amp; Zhang, 2023</a>)</span>. Benefits can also vary with experience. In customer support, workers who had less experience or lower skill levels gained more from AI assistance <span class="citation" data-cites="brynjolfsson2025">(<a href="#ref-brynjolfsson2025" role="doc-biblioref">Brynjolfsson et al., 2025</a>)</span>. These findings raise a related question about creative writing and who benefits from help generating ideas.</p>
+<p>The suggestions themselves can shape what people produce. In a study of brainstorming, participants using ChatGPT produced ideas that were more similar across participants than ideas produced with another creativity tool <span class="citation" data-cites="anderson2024">(<a href="#ref-anderson2024" role="doc-biblioref">Anderson et al., 2024</a>)</span>. In a visual design experiment, people using an AI image generator stuck more closely to an initial example and produced a narrower range of ideas <span class="citation" data-cites="wadinambiarachchi2024">(<a href="#ref-wadinambiarachchi2024" role="doc-biblioref">Wadinambiarachchi et al., 2024</a>)</span>. A story can still seem novel to its readers even if writers’ stories become more similar to one another. This report focuses on how novel readers found each story.</p>
+<p>Doshi and Hauser <span class="citation" data-cites="doshi2024">(<a href="#ref-doshi2024" role="doc-biblioref">2024a</a>)</span> tested the effect of offering AI story ideas in a randomized experiment. They found higher novelty ratings for stories in the AI-access groups and reported larger gains among writers with lower scores on a baseline divergent-thinking task. I reanalyzed their data using one average novelty score per story. I asked whether offering AI-generated ideas changed reader-rated novelty and whether that effect varied with the writer’s baseline creativity. A starting idea may be especially useful to writers who find it harder to generate varied ideas on their own.</p>
+<p>I expected stories from writers offered AI ideas to receive higher novelty ratings than stories from writers offered none. I also expected the difference to be larger at lower baseline creativity scores.</p>
+<section id="method" class="level2">
+<h2 class="anchored" data-anchor-id="method">Method</h2>
+<section id="data-source-and-participants" class="level3">
+<h3 class="anchored" data-anchor-id="data-source-and-participants">Data Source and Participants</h3>
+<p>This secondary analysis used the public data from the randomized online experiment by Doshi and Hauser <span class="citation" data-cites="doshi2024">(<a href="#ref-doshi2024" role="doc-biblioref">2024a</a>)</span>. The original analytic sample included 293 U.K.-based writers recruited through Prolific. A separate sample of 600 readers from Prolific provided 3,519 ratings of their stories. I used the processed writer and reader files available through Dryad <span class="citation" data-cites="doshi2024-data">(<a href="#ref-doshi2024-data" role="doc-biblioref">Doshi &amp; Hauser, 2024b</a>)</span>.</p>
 </section>
-<section id="methods" class="level2">
-<h2 class="anchored" data-anchor-id="methods">Methods</h2>
-<p><strong>Data source and participants.</strong> This reanalysis uses the public data from Doshi and Hauser’s (2024) randomized online experiment. The original analytic sample included 293 UK-based writers recruited through Prolific. A separate sample of 600 readers provided 3,519 ratings of their stories. The processed data are available through Dryad under a CC0 license. <a href="https://doi.org/10.1126/sciadv.adn5290">Original study</a>, <a href="https://doi.org/10.5061/dryad.qfttdz0pm">Dryad dataset</a></p>
-<p><strong>Writing task and measures.</strong> Before random assignment, writers completed the Divergent Association Task by listing ten English nouns that were as different in meaning as possible. The score was calculated by averaging the semantic distance between all pairs of the first seven valid words and multiplying by 100. Higher scores reflect more dissimilar word choices. <a href="https://doi.org/10.1073/pnas.2022340118">Olson et al., 2021</a></p>
-<p>Writers were randomly assigned to receive no AI suggestions, access to one suggestion, or access to up to five suggestions. Each suggestion was a three-sentence plot summary generated by GPT-4 for the assigned topic. Writers could request suggestions and decide how much to draw on them. Everyone wrote an adventure story in English, exactly eight sentences long, for readers aged approximately 15–24. The assigned setting was the open seas, the jungle, or another planet. Independent readers rated the stories before learning about AI involvement. The novelty index averaged three ratings on a 1–9 scale: how novel, original, and unusual the story seemed. <a href="https://doi.org/10.1126/sciadv.adn5290">Doshi &amp; Hauser, 2024</a></p>
-<p><strong>Data preparation.</strong> I matched the processed writer and reader files by story ID and averaged the reader novelty scores for each story. The unit of analysis was one story per writer. The descriptive statistics and model comparisons use the same set of complete cases.</p>
-<p><strong>Analytical strategy.</strong> I will first regress average story novelty on baseline creativity to establish a benchmark. Next, I will add assigned AI access as a categorical predictor, with no AI as the reference group, to test whether novelty differs across groups. I will then add the interaction between AI access and baseline creativity to test whether those group differences vary with creativity scores.</p>
-<p>I will compare the nested models using F-tests, adjusted <span class="math inline">\(R^2\)</span>, AIC, and BIC. Lower AIC and BIC values indicate a better balance of fit and model complexity. I will check the spread of residuals across fitted scores and use a normal Q–Q plot to assess approximate normality. I will use the fitted lines to interpret how novelty varies across AI groups and baseline creativity scores.</p>
+<section id="design-and-procedure" class="level3">
+<h3 class="anchored" data-anchor-id="design-and-procedure">Design and Procedure</h3>
+<p>The original researchers randomly assigned writers to one of three groups. Writers received no access to AI ideas, access to one idea, or access to up to five ideas. Writers in the AI groups decided whether to request suggestions and how much to draw on them. GPT-4 generated each idea as a three-sentence plot summary. Each writer produced an eight-sentence adventure story in English set at sea, in the jungle, or on another planet. Readers rated the stories before learning about AI involvement <span class="citation" data-cites="doshi2024">(<a href="#ref-doshi2024" role="doc-biblioref">Doshi &amp; Hauser, 2024a</a>)</span>.</p>
+</section>
+<section id="measures" class="level3">
+<h3 class="anchored" data-anchor-id="measures">Measures</h3>
+<p>Writers completed the Divergent Association Task (DAT) before the writing task <span class="citation" data-cites="doshi2024">(<a href="#ref-doshi2024" role="doc-biblioref">Doshi &amp; Hauser, 2024a</a>)</span>. The DAT asks participants to list 10 nouns as different in meaning as possible. The score is the average semantic distance between all pairs of the first seven valid words, multiplied by 100. Higher scores indicate more dissimilar word choices <span class="citation" data-cites="olson2021">(<a href="#ref-olson2021" role="doc-biblioref">Olson et al., 2021</a>)</span>.</p>
+<p>Readers rated how novel, original, and rare each story seemed on scales from 1 (<em>not at all</em>) to 9 (<em>extremely</em>). The original study averaged these three items into a novelty index and reported a Cronbach’s α of .92 <span class="citation" data-cites="doshi2024">(<a href="#ref-doshi2024" role="doc-biblioref">Doshi &amp; Hauser, 2024a</a>)</span>.</p>
+</section>
+<section id="data-preparation-and-analysis" class="level3">
+<h3 class="anchored" data-anchor-id="data-preparation-and-analysis">Data Preparation and Analysis</h3>
+<p>I matched the processed writer and reader files by story ID and averaged the available novelty scores for each story. The unit of analysis was one story per writer. I used the same complete cases for the descriptive statistics and all model comparisons.</p>
+<p>I fit three ordinary least squares regression models in R. Model 1 predicted mean story novelty from baseline creativity. Model 2 added assigned AI group, with the no-AI group as the reference. Model 3 added the interaction between assigned AI group and baseline creativity. The analyses used assigned access regardless of whether writers requested an idea.</p>
+<p>I compared the nested models using <em>F</em> tests, adjusted <em>R</em>², the Akaike information criterion (AIC), and the Bayesian information criterion (BIC). I examined the residuals against fitted values to check their spread and used a normal Q–Q plot to check their distribution. I report unstandardized coefficients and 95% confidence intervals for Model 2.</p>
+</section>
 </section>
 <section id="results" class="level2">
 <h2 class="anchored" data-anchor-id="results">Results</h2>
 <section id="analysis-sample-and-observed-novelty" class="level3">
-<h3 class="anchored" data-anchor-id="analysis-sample-and-observed-novelty">1. Analysis sample and observed novelty</h3>
-<p>Of the 293 eligible stories, 2 were excluded because the writers lacked a baseline creativity score. The analysis included 291 stories, one per writer.</p>
-<p><a href="#tbl-descriptive-table" class="quarto-xref">Table&nbsp;1</a> summarizes baseline creativity and reader-rated novelty by assigned AI group.</p>
+<h3 class="anchored" data-anchor-id="analysis-sample-and-observed-novelty">Analysis Sample and Observed Novelty</h3>
+<p>Of the 293 eligible stories, 2 were excluded because the writers lacked a baseline creativity score. The analysis included 291 stories. <a href="#table-1">Table 1</a> shows the descriptive statistics by group.</p>
+<div id="table-1" class="apa-display">
+<p><strong>Table 1</strong></p>
+<p><em>Descriptive Statistics by Assigned AI Access</em></p>
 <div class="cell">
-<div id="tbl-descriptive-table" class="cell quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-descriptive-table-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;1: Descriptive statistics by assigned AI group
-</figcaption>
-<div aria-describedby="tbl-descriptive-table-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in file(con, "wb"): cannot open file
+'/Users/joshuabudge/Library/Caches/org.R-project.R/R/sass/ba5926fa071d0d2f67407cff453dc444':
+Operation not permitted</code></pre>
+</div>
 <div class="cell-output-display">
-<table class="cell caption-top table table-sm table-striped small">
-<colgroup>
-<col style="width: 24%">
-<col style="width: 9%">
-<col style="width: 19%">
-<col style="width: 17%">
-<col style="width: 15%">
-<col style="width: 13%">
-</colgroup>
+<div id="eiibyhjxgi" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#eiibyhjxgi table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#eiibyhjxgi thead, #eiibyhjxgi tbody, #eiibyhjxgi tfoot, #eiibyhjxgi tr, #eiibyhjxgi td, #eiibyhjxgi th {
+  border-style: none;
+}
+
+#eiibyhjxgi p {
+  margin: 0;
+  padding: 0;
+}
+
+#eiibyhjxgi .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#eiibyhjxgi .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#eiibyhjxgi .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#eiibyhjxgi .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#eiibyhjxgi .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#eiibyhjxgi .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#eiibyhjxgi .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#eiibyhjxgi .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#eiibyhjxgi .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#eiibyhjxgi .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#eiibyhjxgi .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#eiibyhjxgi .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#eiibyhjxgi .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#eiibyhjxgi .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#eiibyhjxgi .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#eiibyhjxgi .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#eiibyhjxgi .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#eiibyhjxgi .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#eiibyhjxgi .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#eiibyhjxgi .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#eiibyhjxgi .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#eiibyhjxgi .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#eiibyhjxgi .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#eiibyhjxgi .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#eiibyhjxgi .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#eiibyhjxgi .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#eiibyhjxgi .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#eiibyhjxgi .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#eiibyhjxgi .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#eiibyhjxgi .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#eiibyhjxgi .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#eiibyhjxgi .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#eiibyhjxgi .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#eiibyhjxgi .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#eiibyhjxgi .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#eiibyhjxgi .gt_left {
+  text-align: left;
+}
+
+#eiibyhjxgi .gt_center {
+  text-align: center;
+}
+
+#eiibyhjxgi .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#eiibyhjxgi .gt_font_normal {
+  font-weight: normal;
+}
+
+#eiibyhjxgi .gt_font_bold {
+  font-weight: bold;
+}
+
+#eiibyhjxgi .gt_font_italic {
+  font-style: italic;
+}
+
+#eiibyhjxgi .gt_super {
+  font-size: 65%;
+}
+
+#eiibyhjxgi .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#eiibyhjxgi .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#eiibyhjxgi .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#eiibyhjxgi .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#eiibyhjxgi .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#eiibyhjxgi .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#eiibyhjxgi .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#eiibyhjxgi .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#eiibyhjxgi div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
 <thead>
-<tr class="header">
-<th style="text-align: left;">Assigned AI access</th>
-<th style="text-align: right;">Stories</th>
-<th style="text-align: right;">Creativity mean</th>
-<th style="text-align: right;">Creativity SD</th>
-<th style="text-align: right;">Novelty mean</th>
-<th style="text-align: right;">Novelty SD</th>
+<tr class="gt_col_headings header">
+<th id="ai_group" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">Assigned AI access</th>
+<th id="n" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col"><em>n</em></th>
+<th id="mean_creativity" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">DAT <em>M</em></th>
+<th id="sd_creativity" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">DAT <em>SD</em></th>
+<th id="mean_novelty" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Novelty <em>M</em></th>
+<th id="sd_novelty" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Novelty <em>SD</em></th>
 </tr>
 </thead>
-<tbody>
+<tbody class="gt_table_body">
 <tr class="odd">
-<td style="text-align: left;">No AI</td>
-<td style="text-align: right;">94</td>
-<td style="text-align: right;">77.62</td>
-<td style="text-align: right;">6.23</td>
-<td style="text-align: right;">3.85</td>
-<td style="text-align: right;">1.01</td>
+<td class="gt_row gt_center" headers="ai_group">No AI</td>
+<td class="gt_row gt_right" headers="n">94</td>
+<td class="gt_row gt_right" headers="mean_creativity">77.62</td>
+<td class="gt_row gt_right" headers="sd_creativity">6.23</td>
+<td class="gt_row gt_right" headers="mean_novelty">3.85</td>
+<td class="gt_row gt_right" headers="sd_novelty">1.01</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">One AI idea</td>
-<td style="text-align: right;">99</td>
-<td style="text-align: right;">76.87</td>
-<td style="text-align: right;">6.50</td>
-<td style="text-align: right;">4.06</td>
-<td style="text-align: right;">1.04</td>
+<td class="gt_row gt_center" headers="ai_group">One AI idea</td>
+<td class="gt_row gt_right" headers="n">99</td>
+<td class="gt_row gt_right" headers="mean_creativity">76.87</td>
+<td class="gt_row gt_right" headers="sd_creativity">6.50</td>
+<td class="gt_row gt_right" headers="mean_novelty">4.06</td>
+<td class="gt_row gt_right" headers="sd_novelty">1.04</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Up to five AI ideas</td>
-<td style="text-align: right;">98</td>
-<td style="text-align: right;">77.25</td>
-<td style="text-align: right;">6.72</td>
-<td style="text-align: right;">4.17</td>
-<td style="text-align: right;">0.84</td>
+<td class="gt_row gt_center" headers="ai_group">Up to five AI ideas</td>
+<td class="gt_row gt_right" headers="n">98</td>
+<td class="gt_row gt_right" headers="mean_creativity">77.25</td>
+<td class="gt_row gt_right" headers="sd_creativity">6.72</td>
+<td class="gt_row gt_right" headers="mean_novelty">4.17</td>
+<td class="gt_row gt_right" headers="sd_novelty">0.84</td>
 </tr>
 </tbody>
 </table>
+
 </div>
 </div>
-</figure>
 </div>
+<p><em>Note.</em> DAT = Divergent Association Task. Novelty is the mean of the readers’ ratings for each story.</p>
 </div>
-<p>Mean novelty was 3.85 in the no-AI group, 4.06 in the one-idea group, and 4.17 in the up-to-five-ideas group. The up-to-five-ideas group had the highest observed mean, and scores overlapped across all three groups (<a href="#fig-observed-novelty" class="quarto-xref">Figure&nbsp;1</a>).</p>
+<p>Mean novelty was 3.85 in the no-AI group, 4.06 in the one-idea group, and 4.17 in the up-to-five-ideas group. Scores overlapped across the groups (<a href="#figure-1">Figure 1</a>).</p>
+<div id="figure-1" class="apa-display">
+<p><strong>Figure 1</strong></p>
+<p><em>Observed Reader-Rated Novelty by Assigned AI Access</em></p>
 <div class="cell">
 <div class="cell-output-display">
-<div id="fig-observed-novelty" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Three groups of story novelty scores with considerable overlap. The mean is highest for the group offered up to five ideas.">
+<div id="fig-observed-novelty" class="quarto-float quarto-figure quarto-figure-left anchored" alt="Story novelty scores overlap across the three groups. The highest group mean is for writers offered up to five ideas." width="672">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-observed-novelty-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="index_files/figure-html/fig-observed-novelty-1.png" class="img-fluid figure-img" alt="Three groups of story novelty scores with considerable overlap. The mean is highest for the group offered up to five ideas." width="672">
+<img src="index_files/figure-html/fig-observed-novelty-1.png" id="fig-observed-novelty" class="img-fluid figure-img" alt="Story novelty scores overlap across the three groups. The highest group mean is for writers offered up to five ideas." width="672">
 </div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-observed-novelty-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: Observed reader-rated novelty by assigned AI group. Each dot represents one story and each diamond marks a group mean.
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-observed-novelty-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
+<p><em>Note.</em> Each dot shows one story. Diamonds mark group means.</p>
+</div>
 </section>
-<section id="sequential-model-comparison" class="level3">
-<h3 class="anchored" data-anchor-id="sequential-model-comparison">2. Sequential model comparison</h3>
-<p>I fit all three models using the same 291 stories. Each F-test in <a href="#tbl-model-comparison" class="quarto-xref">Table&nbsp;2</a> compares a model with the one immediately above it.</p>
+<section id="model-comparisons" class="level3">
+<h3 class="anchored" data-anchor-id="model-comparisons">Model Comparisons</h3>
+<p>Adding assigned AI group improved fit, <em>F</em>(2, 287) = 3.12, <em>p</em> = .046. Adjusted <em>R</em>² rose from .031 to .045. Adding the interaction produced little further improvement, <em>F</em>(2, 285) = 1.03, <em>p</em> = .357. <a href="#table-2">Table 2</a> shows the model comparisons.</p>
+<div id="table-2" class="apa-display">
+<p><strong>Table 2</strong></p>
+<p><em>Fit and Comparison of the Linear Regression Models</em></p>
 <div class="cell">
-<div id="tbl-model-comparison" class="cell quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-model-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;2: Fit and comparison of the three linear regression models
-</figcaption>
-<div aria-describedby="tbl-model-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in file(con, "wb"): cannot open file
+'/Users/joshuabudge/Library/Caches/org.R-project.R/R/sass/697dfc6d7ceff3fd6fa04c3c7d89dca1':
+Operation not permitted</code></pre>
+</div>
 <div class="cell-output-display">
-<table class="cell caption-top table table-sm table-striped small">
-<colgroup>
-<col style="width: 27%">
-<col style="width: 13%">
-<col style="width: 7%">
-<col style="width: 7%">
-<col style="width: 14%">
-<col style="width: 16%">
-<col style="width: 5%">
-<col style="width: 6%">
-</colgroup>
+<div id="rkatuhtztl" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#rkatuhtztl table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#rkatuhtztl thead, #rkatuhtztl tbody, #rkatuhtztl tfoot, #rkatuhtztl tr, #rkatuhtztl td, #rkatuhtztl th {
+  border-style: none;
+}
+
+#rkatuhtztl p {
+  margin: 0;
+  padding: 0;
+}
+
+#rkatuhtztl .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#rkatuhtztl .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#rkatuhtztl .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#rkatuhtztl .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#rkatuhtztl .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#rkatuhtztl .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#rkatuhtztl .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#rkatuhtztl .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#rkatuhtztl .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#rkatuhtztl .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#rkatuhtztl .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#rkatuhtztl .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#rkatuhtztl .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#rkatuhtztl .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#rkatuhtztl .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#rkatuhtztl .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#rkatuhtztl .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#rkatuhtztl .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#rkatuhtztl .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#rkatuhtztl .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#rkatuhtztl .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#rkatuhtztl .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#rkatuhtztl .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#rkatuhtztl .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#rkatuhtztl .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#rkatuhtztl .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#rkatuhtztl .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#rkatuhtztl .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#rkatuhtztl .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#rkatuhtztl .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#rkatuhtztl .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#rkatuhtztl .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#rkatuhtztl .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#rkatuhtztl .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#rkatuhtztl .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#rkatuhtztl .gt_left {
+  text-align: left;
+}
+
+#rkatuhtztl .gt_center {
+  text-align: center;
+}
+
+#rkatuhtztl .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#rkatuhtztl .gt_font_normal {
+  font-weight: normal;
+}
+
+#rkatuhtztl .gt_font_bold {
+  font-weight: bold;
+}
+
+#rkatuhtztl .gt_font_italic {
+  font-style: italic;
+}
+
+#rkatuhtztl .gt_super {
+  font-size: 65%;
+}
+
+#rkatuhtztl .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#rkatuhtztl .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#rkatuhtztl .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#rkatuhtztl .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#rkatuhtztl .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#rkatuhtztl .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#rkatuhtztl .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#rkatuhtztl .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#rkatuhtztl div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
 <thead>
-<tr class="header">
-<th style="text-align: left;">Model</th>
-<th style="text-align: right;">Adjusted R²</th>
-<th style="text-align: right;">AIC</th>
-<th style="text-align: right;">BIC</th>
-<th style="text-align: right;">Numerator df</th>
-<th style="text-align: right;">Denominator df</th>
-<th style="text-align: right;">F</th>
-<th style="text-align: right;">p</th>
+<tr class="gt_col_headings header">
+<th id="model" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Model</th>
+<th id="adjusted_r2" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Adjusted <em>R</em>²</th>
+<th id="aic" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">AIC</th>
+<th id="bic" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">BIC</th>
+<th id="df1" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Numerator <em>df</em></th>
+<th id="df2" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Denominator <em>df</em></th>
+<th id="f_value" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col"><em>F</em></th>
+<th id="p_value" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col"><em>p</em></th>
 </tr>
 </thead>
-<tbody>
+<tbody class="gt_table_body">
 <tr class="odd">
-<td style="text-align: left;">1. Baseline creativity</td>
-<td style="text-align: right;">0.0309</td>
-<td style="text-align: right;">805.14</td>
-<td style="text-align: right;">816.16</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
+<td class="gt_row gt_left" headers="model">1. Baseline creativity</td>
+<td class="gt_row gt_right" headers="adjusted_r2">.031</td>
+<td class="gt_row gt_right" headers="aic">805.14</td>
+<td class="gt_row gt_right" headers="bic">816.16</td>
+<td class="gt_row gt_right" headers="df1">—</td>
+<td class="gt_row gt_right" headers="df2">—</td>
+<td class="gt_row gt_right" headers="f_value">—</td>
+<td class="gt_row gt_right" headers="p_value">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">2. Add assigned AI group</td>
-<td style="text-align: right;">0.0450</td>
-<td style="text-align: right;">802.87</td>
-<td style="text-align: right;">821.24</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">287</td>
-<td style="text-align: right;">3.12</td>
-<td style="text-align: right;">0.046</td>
+<td class="gt_row gt_left" headers="model">2. Add assigned AI group</td>
+<td class="gt_row gt_right" headers="adjusted_r2">.045</td>
+<td class="gt_row gt_right" headers="aic">802.87</td>
+<td class="gt_row gt_right" headers="bic">821.24</td>
+<td class="gt_row gt_right" headers="df1">2</td>
+<td class="gt_row gt_right" headers="df2">287</td>
+<td class="gt_row gt_right" headers="f_value">3.12</td>
+<td class="gt_row gt_right" headers="p_value">.046</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">3. Add interaction</td>
-<td style="text-align: right;">0.0452</td>
-<td style="text-align: right;">804.77</td>
-<td style="text-align: right;">830.48</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">285</td>
-<td style="text-align: right;">1.03</td>
-<td style="text-align: right;">0.357</td>
+<td class="gt_row gt_left" headers="model">3. Add interaction</td>
+<td class="gt_row gt_right" headers="adjusted_r2">.045</td>
+<td class="gt_row gt_right" headers="aic">804.77</td>
+<td class="gt_row gt_right" headers="bic">830.48</td>
+<td class="gt_row gt_right" headers="df1">2</td>
+<td class="gt_row gt_right" headers="df2">285</td>
+<td class="gt_row gt_right" headers="f_value">1.03</td>
+<td class="gt_row gt_right" headers="p_value">.357</td>
 </tr>
 </tbody>
 </table>
+
 </div>
 </div>
-</figure>
 </div>
+<p><em>Note.</em> Each <em>F</em> test compares the model in that row with the model above it. Lower AIC and BIC values indicate a better balance of fit and model complexity.</p>
 </div>
-<p>Adding assigned AI group improved fit modestly. Adjusted <span class="math inline">\(R^2\)</span> rose from 0.0309 to 0.0450, and the comparison gave <span class="math inline">\(p =\)</span> 0.046. Adding the interaction produced little further improvement (<span class="math inline">\(p =\)</span> 0.357).</p>
-<p>AIC favoured Model 2. BIC penalized the additional terms more heavily and favoured Model 1. Both criteria ranked Model 2 ahead of Model 3. I used Model 2 to estimate the AI-group differences because they were the focus of the research question and the interaction comparison provided little evidence for different slopes.</p>
+<p>AIC favoured Model 2 because the improvement in fit offset its penalty for the two extra AI-group terms. BIC applied a larger penalty at this sample size and favoured Model 1. Both criteria ranked Model 2 ahead of Model 3. I used Model 2 to estimate the AI-group differences because those differences were central to the research question and the interaction added little to model fit.</p>
 </section>
 <section id="model-diagnostics" class="level3">
-<h3 class="anchored" data-anchor-id="model-diagnostics">3. Model diagnostics</h3>
-<p>For Model 2, the residuals had a similar spread across the range containing most fitted scores. In the normal Q–Q plot, the points followed the reference line through most of the distribution, with some departure at the tails. This suggested that the residuals were approximately normal (see <a href="#figure-2">Figure 2</a>).</p>
-<div id="figure-2">
+<h3 class="anchored" data-anchor-id="model-diagnostics">Model Diagnostics</h3>
+<p>For Model 2, there was no clear pattern in the spread of residuals across fitted values. The normal Q–Q plot showed close agreement with the reference line through most of the distribution, with some departure at the tails (<a href="#figure-2">Figure 2</a>).</p>
+<div id="figure-2" class="apa-display">
 <p><strong>Figure 2</strong></p>
 <p><em>Normal Q–Q Plot for Model 2</em></p>
-<div class="cell" data-layout-align="left">
+<div class="cell">
 <div class="cell-output-display">
-<div class="quarto-figure quarto-figure-left">
+<div>
 <figure class="figure">
-<p><img src="index_files/figure-html/model2-normal-qq-1.png" class="img-fluid quarto-figure quarto-figure-left figure-img" alt="Standardized residuals closely follow a diagonal reference line through the middle of the distribution, with some departure at the ends." width="576"></p>
+<p><img src="index_files/figure-html/model2-normal-qq-1.png" class="img-fluid figure-img" alt="Standardized residuals follow a diagonal line through the middle of the distribution, with some departure at the ends." width="576"></p>
 </figure>
 </div>
 </div>
 </div>
-<p><em>Note.</em> The dotted line is the normal reference line. Points near the line are consistent with an approximately normal distribution of residuals.</p>
+<p><em>Note.</em> The dotted line is the normal reference line.</p>
 </div>
 </section>
 <section id="regression-estimates-and-predicted-novelty" class="level3">
-<h3 class="anchored" data-anchor-id="regression-estimates-and-predicted-novelty">4. Regression estimates and predicted novelty</h3>
-<p><a href="#tbl-model-estimates" class="quarto-xref">Table&nbsp;3</a> shows the estimates from Model 2, with the no-AI group as the reference.</p>
+<h3 class="anchored" data-anchor-id="regression-estimates-and-predicted-novelty">Regression Estimates and Predicted Novelty</h3>
+<p>At the same baseline creativity score, the one-idea group scored an estimated 0.23 novelty points higher than the no-AI group, 95% CI [-0.04, 0.50], <em>p</em> = .093. The up-to-five-ideas group scored an estimated 0.34 points higher, 95% CI [0.07, 0.61], <em>p</em> = .015. Full estimates appear in <a href="#table-3">Table 3</a>.</p>
+<div id="table-3" class="apa-display">
+<p><strong>Table 3</strong></p>
+<p><em>Regression Estimates From Model 2</em></p>
 <div class="cell">
-<div id="tbl-model-estimates" class="cell quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-model-estimates-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;3: Regression estimates for Model 2
-</figcaption>
-<div aria-describedby="tbl-model-estimates-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in file(con, "wb"): cannot open file
+'/Users/joshuabudge/Library/Caches/org.R-project.R/R/sass/987dbdb43516e07bf9510ac993b64ce5':
+Operation not permitted</code></pre>
+</div>
 <div class="cell-output-display">
-<table class="cell caption-top table table-sm table-striped small">
-<colgroup>
-<col style="width: 42%">
-<col style="width: 12%">
-<col style="width: 18%">
-<col style="width: 18%">
-<col style="width: 8%">
-</colgroup>
+<div id="iroiabnzbh" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#iroiabnzbh table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#iroiabnzbh thead, #iroiabnzbh tbody, #iroiabnzbh tfoot, #iroiabnzbh tr, #iroiabnzbh td, #iroiabnzbh th {
+  border-style: none;
+}
+
+#iroiabnzbh p {
+  margin: 0;
+  padding: 0;
+}
+
+#iroiabnzbh .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#iroiabnzbh .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#iroiabnzbh .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#iroiabnzbh .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#iroiabnzbh .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#iroiabnzbh .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#iroiabnzbh .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#iroiabnzbh .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#iroiabnzbh .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#iroiabnzbh .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#iroiabnzbh .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#iroiabnzbh .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#iroiabnzbh .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#iroiabnzbh .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#iroiabnzbh .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#iroiabnzbh .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#iroiabnzbh .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#iroiabnzbh .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#iroiabnzbh .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#iroiabnzbh .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#iroiabnzbh .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#iroiabnzbh .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#iroiabnzbh .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#iroiabnzbh .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#iroiabnzbh .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#iroiabnzbh .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#iroiabnzbh .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#iroiabnzbh .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#iroiabnzbh .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#iroiabnzbh .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#iroiabnzbh .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#iroiabnzbh .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#iroiabnzbh .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#iroiabnzbh .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#iroiabnzbh .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#iroiabnzbh .gt_left {
+  text-align: left;
+}
+
+#iroiabnzbh .gt_center {
+  text-align: center;
+}
+
+#iroiabnzbh .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#iroiabnzbh .gt_font_normal {
+  font-weight: normal;
+}
+
+#iroiabnzbh .gt_font_bold {
+  font-weight: bold;
+}
+
+#iroiabnzbh .gt_font_italic {
+  font-style: italic;
+}
+
+#iroiabnzbh .gt_super {
+  font-size: 65%;
+}
+
+#iroiabnzbh .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#iroiabnzbh .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#iroiabnzbh .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#iroiabnzbh .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#iroiabnzbh .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#iroiabnzbh .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#iroiabnzbh .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#iroiabnzbh .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#iroiabnzbh div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
 <thead>
-<tr class="header">
-<th style="text-align: left;">Predictor</th>
-<th style="text-align: right;">Estimate</th>
-<th style="text-align: right;">95% CI lower</th>
-<th style="text-align: right;">95% CI upper</th>
-<th style="text-align: right;">p</th>
+<tr class="gt_col_headings header">
+<th id="term" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Predictor</th>
+<th id="estimate" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col"><em>b</em></th>
+<th id="lower_95" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">95% CI lower</th>
+<th id="upper_95" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">95% CI upper</th>
+<th id="p_value" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col"><em>p</em></th>
 </tr>
 </thead>
-<tbody>
+<tbody class="gt_table_body">
 <tr class="odd">
-<td style="text-align: left;">Intercept</td>
-<td style="text-align: right;">1.634</td>
-<td style="text-align: right;">0.301</td>
-<td style="text-align: right;">2.967</td>
-<td style="text-align: right;">0.016</td>
+<td class="gt_row gt_left" headers="term">Intercept</td>
+<td class="gt_row gt_right" headers="estimate">1.634</td>
+<td class="gt_row gt_right" headers="lower_95">0.301</td>
+<td class="gt_row gt_right" headers="upper_95">2.967</td>
+<td class="gt_row gt_right" headers="p_value">.016</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Baseline creativity</td>
-<td style="text-align: right;">0.028</td>
-<td style="text-align: right;">0.011</td>
-<td style="text-align: right;">0.045</td>
-<td style="text-align: right;">0.001</td>
+<td class="gt_row gt_left" headers="term">Baseline creativity</td>
+<td class="gt_row gt_right" headers="estimate">0.028</td>
+<td class="gt_row gt_right" headers="lower_95">0.011</td>
+<td class="gt_row gt_right" headers="upper_95">0.045</td>
+<td class="gt_row gt_right" headers="p_value">.001</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">One AI idea vs.&nbsp;no AI</td>
-<td style="text-align: right;">0.231</td>
-<td style="text-align: right;">-0.039</td>
-<td style="text-align: right;">0.501</td>
-<td style="text-align: right;">0.093</td>
+<td class="gt_row gt_left" headers="term">One AI idea vs. no AI</td>
+<td class="gt_row gt_right" headers="estimate">0.231</td>
+<td class="gt_row gt_right" headers="lower_95">−0.039</td>
+<td class="gt_row gt_right" headers="upper_95">0.501</td>
+<td class="gt_row gt_right" headers="p_value">.093</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Up to five AI ideas vs.&nbsp;no AI</td>
-<td style="text-align: right;">0.336</td>
-<td style="text-align: right;">0.066</td>
-<td style="text-align: right;">0.607</td>
-<td style="text-align: right;">0.015</td>
+<td class="gt_row gt_left" headers="term">Up to five AI ideas vs. no AI</td>
+<td class="gt_row gt_right" headers="estimate">0.336</td>
+<td class="gt_row gt_right" headers="lower_95">0.066</td>
+<td class="gt_row gt_right" headers="upper_95">0.607</td>
+<td class="gt_row gt_right" headers="p_value">.015</td>
 </tr>
 </tbody>
 </table>
+
 </div>
 </div>
-</figure>
 </div>
+<p><em>Note.</em> The no-AI group is the reference. Coefficients are unstandardized. CI = confidence interval.</p>
 </div>
-<p>At the same baseline creativity score, the one-idea group was estimated to score 0.23 novelty points higher than the no-AI group. The up-to-five-ideas group was estimated to score 0.34 points higher. The 95% confidence interval included zero for the one-idea comparison and was entirely above zero for the up-to-five-ideas comparison.</p>
-<p>Across the three groups, a 10-point higher baseline creativity score was associated with 0.28 points higher predicted novelty. The earlier model comparison provided little evidence that the AI-group differences varied with baseline creativity. <a href="#figure-3">Figure 3</a> shows the predicted scores from the shared-slope model.</p>
-<div id="figure-3">
+<p>Holding assigned AI group constant, a 10-point higher baseline creativity score was associated with 0.28 points higher predicted novelty. <a href="#figure-3">Figure 3</a> shows the predicted scores from Model 2.</p>
+<div id="figure-3" class="apa-display">
 <p><strong>Figure 3</strong></p>
 <p><em>Predicted Story Novelty by Baseline Creativity and Assigned AI Access</em></p>
-<div class="cell" data-layout-align="left">
+<div class="cell">
 <div class="cell-output-display">
-<div class="quarto-figure quarto-figure-left">
+<div>
 <figure class="figure">
-<p><img src="index_files/figure-html/model2-predicted-novelty-1.png" class="img-fluid quarto-figure quarto-figure-left figure-img" alt="Three parallel lines show higher predicted novelty at higher baseline creativity scores. At the same creativity score, the up-to-five-ideas group has the highest predicted novelty, followed by the one-idea and no-AI groups." width="672"></p>
+<p><img src="index_files/figure-html/model2-predicted-novelty-1.png" class="img-fluid figure-img" alt="Three parallel lines show higher predicted novelty at higher baseline creativity scores. The up-to-five-ideas group has the highest predicted novelty throughout the shared range." width="672"></p>
 </figure>
 </div>
 </div>
 </div>
-<p><em>Note.</em> Each line spans the observed baseline creativity scores for its assigned group. Model 2 estimates a common slope, so the vertical gaps between the groups are constant.</p>
+<p><em>Note.</em> Each line spans the observed baseline creativity scores for its assigned group. Model 2 estimates a common slope.</p>
 </div>
 </section>
+</section>
+<section id="discussion" class="level2">
+<h2 class="anchored" data-anchor-id="discussion">Discussion</h2>
+<p>The results provided the clearest support for my first prediction in the group offered up to five AI ideas. Readers rated those stories as modestly more novel than stories by writers offered no ideas. The estimate for offering one idea was also positive, and its confidence interval included zero. A direct comparison of the two AI groups would help clarify how much the number of available ideas mattered.</p>
+<p>I expected AI access to make a larger difference for writers with lower baseline creativity scores. The interaction test gave little evidence for that prediction. Doshi and Hauser <span class="citation" data-cites="doshi2024">(<a href="#ref-doshi2024" role="doc-biblioref">2024a</a>)</span> reported larger gains among writers with lower scores. Their analysis used individual ratings and accounted for repeated ratings by the same reader when estimating uncertainty. I averaged the ratings so that each story contributed one score and carried equal weight. That difference in approach may help explain the different patterns of evidence.</p>
+<p>Random assignment supports interpreting the group differences as effects of offering AI ideas under voluntary use. Readers rated the stories before learning about AI involvement. Each reader could rate several stories, so their rating tendencies could carry across story averages. The confidence intervals from the story-level regression assume that the averages are independent.</p>
+<p>The findings apply most directly to brief, prompted adventure stories written by U.K.-based online participants. The baseline task measures how distinct a writer’s word choices are, and the outcome measures how novel readers found the finished story. For a similar writing exercise, offering several optional AI ideas may modestly improve reader-rated novelty. The evidence for tailoring the offer to writers by their baseline creativity scores is limited.</p>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list">
+<div id="ref-anderson2024" class="csl-entry" role="listitem">
+Anderson, B. R., Shah, J. H., &amp; Kreminski, M. (2024). Homogenization effects of large language models on human creative ideation. In <em>Proceedings of the 16th Conference on Creativity &amp; Cognition</em> (pp. 413–425). Association for Computing Machinery. <a href="https://doi.org/10.1145/3635636.3656204">https://doi.org/10.1145/3635636.3656204</a>
+</div>
+<div id="ref-brynjolfsson2025" class="csl-entry" role="listitem">
+Brynjolfsson, E., Li, D., &amp; Raymond, L. (2025). Generative AI at work. <em>The Quarterly Journal of Economics</em>, <em>140</em>(2), 889–942. <a href="https://doi.org/10.1093/qje/qjae044">https://doi.org/10.1093/qje/qjae044</a>
+</div>
+<div id="ref-doshi2024" class="csl-entry" role="listitem">
+Doshi, A. R., &amp; Hauser, O. P. (2024a). Generative AI enhances individual creativity but reduces the collective diversity of novel content. <em>Science Advances</em>, <em>10</em>(28), Article eadn5290. <a href="https://doi.org/10.1126/sciadv.adn5290">https://doi.org/10.1126/sciadv.adn5290</a>
+</div>
+<div id="ref-doshi2024-data" class="csl-entry" role="listitem">
+Doshi, A. R., &amp; Hauser, O. P. (2024b). <em>Generative AI enhances individual creativity but reduces the collective diversity of novel content</em> [Data set]. Dryad. <a href="https://doi.org/10.5061/dryad.qfttdz0pm">https://doi.org/10.5061/dryad.qfttdz0pm</a>
+</div>
+<div id="ref-noy2023" class="csl-entry" role="listitem">
+Noy, S., &amp; Zhang, W. (2023). Experimental evidence on the productivity effects of generative artificial intelligence. <em>Science</em>, <em>381</em>(6654), 187–192. <a href="https://doi.org/10.1126/science.adh2586">https://doi.org/10.1126/science.adh2586</a>
+</div>
+<div id="ref-olson2021" class="csl-entry" role="listitem">
+Olson, J. A., Nahas, J., Chmoulevitch, D., Cropper, S. J., &amp; Webb, M. E. (2021). Naming unrelated words predicts creativity. <em>Proceedings of the National Academy of Sciences</em>, <em>118</em>(25), Article e2022340118. <a href="https://doi.org/10.1073/pnas.2022340118">https://doi.org/10.1073/pnas.2022340118</a>
+</div>
+<div id="ref-wadinambiarachchi2024" class="csl-entry" role="listitem">
+Wadinambiarachchi, S., Kelly, R. M., Pareek, S., Zhou, Q., &amp; Velloso, E. (2024). The effects of generative AI on design fixation and divergent thinking. In <em>Proceedings of the 2024 CHI Conference on Human Factors in Computing Systems</em> (pp. 1–18). Association for Computing Machinery. <a href="https://doi.org/10.1145/3613904.3642919">https://doi.org/10.1145/3613904.3642919</a>
+</div>
+</div>
 </section>
 
 </main>

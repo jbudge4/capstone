@@ -1,15 +1,14 @@
 library(dplyr)
 library(ggplot2)
+library(haven)
+library(broom)
 
-# Read the fields needed for the story-level analysis.
-writers <- haven::read_dta(
-  "already_processed_data/creators.dta",
-  col_select = c(story_id, condition, dat)
-)
-reader_ratings <- haven::read_dta(
-  "already_processed_data/evaluators_stories.dta",
-  col_select = c(story_id, eval_novel_index)
-)
+# Read the Stata files and select the columns used in the analysis.
+writers <- read_dta("already_processed_data/creators.dta") |>
+  select(story_id, condition, dat)
+
+reader_ratings <- read_dta("already_processed_data/evaluators_stories.dta") |>
+  select(story_id, eval_novel_index)
 
 # Average readers' novelty scores so each story has one outcome.
 story_ratings <- reader_ratings |>
@@ -66,64 +65,37 @@ model1 <- lm(novelty ~ baseline_creativity, data = analysis_data)
 model2 <- lm(novelty ~ baseline_creativity + ai_group, data = analysis_data)
 model3 <- lm(novelty ~ baseline_creativity * ai_group, data = analysis_data)
 
-# Compare each model with the one immediately before it.
-ai_group_test <- anova(model1, model2)
-interaction_test <- anova(model2, model3)
+# Compare each model with the one immediately above it.
+model_tests <- bind_rows(
+  tidy(anova(model1, model2)) |> slice(2),
+  tidy(anova(model2, model3)) |> slice(2)
+)
+model_fit <- bind_rows(glance(model1), glance(model2), glance(model3))
 
-# Table 2: the second row of each F-test contains the comparison.
 model_comparison <- data.frame(
   model = c("1. Baseline creativity", "2. Add assigned AI group", "3. Add interaction"),
-  adjusted_r2 = c(
-    summary(model1)$adj.r.squared,
-    summary(model2)$adj.r.squared,
-    summary(model3)$adj.r.squared
-  ),
-  aic = c(AIC(model1), AIC(model2), AIC(model3)),
-  bic = c(BIC(model1), BIC(model2), BIC(model3)),
-  df1 = c(NA, ai_group_test$Df[2], interaction_test$Df[2]),
-  df2 = c(NA, ai_group_test$Res.Df[2], interaction_test$Res.Df[2]),
-  f_value = c(NA, ai_group_test$F[2], interaction_test$F[2]),
-  p_value = c(NA, ai_group_test[["Pr(>F)"]][2], interaction_test[["Pr(>F)"]][2])
+  adjusted_r2 = model_fit$adj.r.squared,
+  aic = model_fit$AIC,
+  bic = model_fit$BIC,
+  df1 = c(NA, model_tests$df),
+  df2 = c(NA, model_tests$df.residual),
+  f_value = c(NA, model_tests$statistic),
+  p_value = c(NA, model_tests$p.value)
 )
 
-# Part 3: use plot(model2, which = 1) to revisit the residual spread check.
-# The normal Q–Q plot is the diagnostic figure in the report.
-plot_model2_qq <- function() {
-  old_margins <- par(mar = c(4, 4, 0.75, 0.75))
-  on.exit(par(old_margins))
-
-  plot(
-    model2,
-    which = 2,
-    caption = rep("", 6),
-    sub.caption = "",
-    id.n = 0,
-    pch = 16,
-    col = "grey35",
-    cex = 0.7,
-    las = 1,
-    bty = "l"
-  )
-}
-
+# In RStudio, sourcing the script displays the normal Q–Q plot.
+# Use plot(model2, which = 1) to see residuals against fitted values.
 if (interactive()) {
-  plot_model2_qq()
+  plot(model2, which = 2)
 }
 
-# Table 3: coefficients and confidence intervals from the selected model.
-model2_coefficients <- coef(summary(model2))
-model2_intervals <- confint(model2)
-model2_estimates <- data.frame(
-  term = c(
+# Table 3: coefficients and 95% confidence intervals from Model 2.
+model2_estimates <- tidy(model2, conf.int = TRUE) |>
+  mutate(term = c(
     "Intercept", "Baseline creativity",
     "One AI idea vs. no AI", "Up to five AI ideas vs. no AI"
-  ),
-  estimate = model2_coefficients[, "Estimate"],
-  lower_95 = model2_intervals[, 1],
-  upper_95 = model2_intervals[, 2],
-  p_value = model2_coefficients[, "Pr(>|t|)"],
-  row.names = NULL
-)
+  )) |>
+  select(term, estimate, lower_95 = conf.low, upper_95 = conf.high, p_value = p.value)
 
 # Figure 3: plot Model 2's fitted score for each story by assigned AI group.
 model2_predictions <- analysis_data |>

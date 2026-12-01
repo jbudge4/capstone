@@ -1,35 +1,47 @@
 ---
 title: "Who Benefits From AI Story Ideas? A Reanalysis of Reader-Rated Novelty"
 author: "Josh Budge"
-format: html
+format:
+  html:
+    css: apa.css
+    fig-align: left
+bibliography: references.yml
+csl: apa.csl
+link-citations: true
 editor: visual
 ---
 
-## Introduction
+Generative AI can give writers a starting point before they have drafted a sentence. In a randomized experiment on professional writing, access to ChatGPT improved the quality of written work and narrowed performance differences between participants [@noy2023]. Benefits can also vary with experience. In customer support, workers who had less experience or lower skill levels gained more from AI assistance [@brynjolfsson2025]. These findings raise a related question about creative writing and who benefits from help generating ideas.
 
-Generative AI can shape a story before the writer has drafted a sentence. A suggested premise can give a writer somewhere to start, especially when coming up with an idea is the hardest part. That same suggestion can also steer the writer toward a plot they might otherwise have overlooked or moved away from. In a randomized experiment on professional writing tasks, access to ChatGPT improved the average quality of written work and narrowed performance differences between participants. This raises a related question for creative writing: does AI help writers produce more novel stories, and who benefits most from that help? [Noy & Zhang, 2023](https://doi.org/10.1126/science.adh2586)
+The suggestions themselves can shape what people produce. In a study of brainstorming, participants using ChatGPT produced ideas that were more similar across participants than ideas produced with another creativity tool [@anderson2024]. In a visual design experiment, people using an AI image generator stuck more closely to an initial example and produced a narrower range of ideas [@wadinambiarachchi2024]. A story can still seem novel to its readers even if writers’ stories become more similar to one another. This report focuses on how novel readers found each story.
 
-Doshi and Hauser (2024) explored this question by randomly assigning writers to one of three conditions while they wrote an eight-sentence adventure story. Writers had no access to AI ideas, access to one idea, or access to up to five ideas. Those offered ideas could choose whether to request them. Independent readers then rated each story before learning about AI involvement. The original study found that access to AI ideas improved reader-rated novelty, with larger estimated gains among writers who scored lower on a creativity task completed before the writing exercise. [Doshi & Hauser, 2024](https://doi.org/10.1126/sciadv.adn5290)
+Doshi and Hauser [-@doshi2024] tested the effect of offering AI story ideas in a randomized experiment. They found higher novelty ratings for stories in the AI-access groups and reported larger gains among writers with lower scores on a baseline divergent-thinking task. I reanalyzed their data using one average novelty score per story. I asked whether offering AI-generated ideas changed reader-rated novelty and whether that effect varied with the writer’s baseline creativity. A starting idea may be especially useful to writers who find it harder to generate varied ideas on their own.
 
-Whether the benefit varies across writers matters because an average improvement can hide very different experiences. If access to AI helps writers with lower baseline creativity scores more, it may narrow differences in how novel readers find their stories. One possible explanation is that writers who already generate a wide range of ideas have less to gain from an additional starting point. Understanding who benefits can help clarify when offering AI-generated ideas is likely to make a meaningful difference in a writing task.
+I expected stories from writers offered AI ideas to receive higher novelty ratings than stories from writers offered none. I also expected the difference to be larger at lower baseline creativity scores.
 
-In this reanalysis, I ask two questions. **Does offering AI-generated ideas change how novel readers find a story? Does that effect vary with the writer’s baseline creativity?** The outcome is each story’s average novelty score, which reflects how novel, original, and unusual readers judged it to be. Baseline creativity was measured before the writing task using the Divergent Association Task, in which writers listed ten words that were as different from one another as possible. [Doshi & Hauser, 2024](https://doi.org/10.1126/sciadv.adn5290), [Olson et al., 2021](https://pubmed.ncbi.nlm.nih.gov/34140408/)
+## Method
 
-Based on the original findings, I expect stories from writers offered AI ideas to receive higher novelty ratings on average. I also expect the difference between the AI-access and no-AI groups to be larger at lower baseline creativity scores.
+### Data Source and Participants
 
-## Methods
+This secondary analysis used the public data from the randomized online experiment by Doshi and Hauser [-@doshi2024]. The original analytic sample included 293 U.K.-based writers recruited through Prolific. A separate sample of 600 readers from Prolific provided 3,519 ratings of their stories. I used the processed writer and reader files available through Dryad [@doshi2024-data].
 
-**Data source and participants.** This reanalysis uses the public data from Doshi and Hauser’s (2024) randomized online experiment. The original analytic sample included 293 UK-based writers recruited through Prolific. A separate sample of 600 readers provided 3,519 ratings of their stories. The processed data are available through Dryad under a CC0 license. [Original study](https://doi.org/10.1126/sciadv.adn5290), [Dryad dataset](https://doi.org/10.5061/dryad.qfttdz0pm)
+### Design and Procedure
 
-**Writing task and measures.** Before random assignment, writers completed the Divergent Association Task by listing ten English nouns that were as different in meaning as possible. The score was calculated by averaging the semantic distance between all pairs of the first seven valid words and multiplying by 100. Higher scores reflect more dissimilar word choices. [Olson et al., 2021](https://doi.org/10.1073/pnas.2022340118)
+The original researchers randomly assigned writers to one of three groups. Writers received no access to AI ideas, access to one idea, or access to up to five ideas. Writers in the AI groups decided whether to request suggestions and how much to draw on them. GPT-4 generated each idea as a three-sentence plot summary. Each writer produced an eight-sentence adventure story in English set at sea, in the jungle, or on another planet. Readers rated the stories before learning about AI involvement [@doshi2024].
 
-Writers were randomly assigned to receive no AI suggestions, access to one suggestion, or access to up to five suggestions. Each suggestion was a three-sentence plot summary generated by GPT-4 for the assigned topic. Writers could request suggestions and decide how much to draw on them. Everyone wrote an adventure story in English, exactly eight sentences long, for readers aged approximately 15–24. The assigned setting was the open seas, the jungle, or another planet. Independent readers rated the stories before learning about AI involvement. The novelty index averaged three ratings on a 1–9 scale: how novel, original, and unusual the story seemed. [Doshi & Hauser, 2024](https://doi.org/10.1126/sciadv.adn5290)
+### Measures
 
-**Data preparation.** I matched the processed writer and reader files by story ID and averaged the reader novelty scores for each story. The unit of analysis was one story per writer. The descriptive statistics and model comparisons use the same set of complete cases.
+Writers completed the Divergent Association Task (DAT) before the writing task [@doshi2024]. The DAT asks participants to list 10 nouns as different in meaning as possible. The score is the average semantic distance between all pairs of the first seven valid words, multiplied by 100. Higher scores indicate more dissimilar word choices [@olson2021].
 
-**Analytical strategy.** I will first regress average story novelty on baseline creativity to establish a benchmark. Next, I will add assigned AI access as a categorical predictor, with no AI as the reference group, to test whether novelty differs across groups. I will then add the interaction between AI access and baseline creativity to test whether those group differences vary with creativity scores.
+Readers rated how novel, original, and rare each story seemed on scales from 1 (*not at all*) to 9 (*extremely*). The original study averaged these three items into a novelty index and reported a Cronbach’s α of .92 [@doshi2024].
 
-I will compare the nested models using F-tests, adjusted $R^2$, AIC, and BIC. Lower AIC and BIC values indicate a better balance of fit and model complexity. I will check the spread of residuals across fitted scores and use a normal Q–Q plot to assess approximate normality. I will use the fitted lines to interpret how novelty varies across AI groups and baseline creativity scores.
+### Data Preparation and Analysis
+
+I matched the processed writer and reader files by story ID and averaged the available novelty scores for each story. The unit of analysis was one story per writer. I used the same complete cases for the descriptive statistics and all model comparisons.
+
+I fit three ordinary least squares regression models in R. Model 1 predicted mean story novelty from baseline creativity. Model 2 added assigned AI group, with the no-AI group as the reference. Model 3 added the interaction between assigned AI group and baseline creativity. The analyses used assigned access regardless of whether writers requested an idea.
+
+I compared the nested models using *F* tests, adjusted *R*², the Akaike information criterion (AIC), and the Bayesian information criterion (BIC). I examined the residuals against fitted values to check their spread and used a normal Q–Q plot to check their distribution. I report unstandardized coefficients and 95% confidence intervals for Model 2.
 
 ## Results
 
@@ -38,65 +50,107 @@ I will compare the nested models using F-tests, adjusted $R^2$, AIC, and BIC. Lo
 #| include: false
 #| fig-keep: none
 source("capstone.R")
+library(gt)
+
+# Use the lab's p-value formatter, then drop the leading zero for APA style.
+comparison_p <- scales::pvalue(model_comparison$p_value, prefix = c("< ", "= ", "> "))
+comparison_p <- sub("0.", ".", comparison_p, fixed = TRUE)
+estimate_p <- scales::pvalue(model2_estimates$p_value, prefix = c("< ", "= ", "> "))
+estimate_p <- sub("0.", ".", estimate_p, fixed = TRUE)
+
+adjusted_r2_text <- sub("^0", "", sprintf("%.3f", model_comparison$adjusted_r2))
 ```
 
-### 1. Analysis sample and observed novelty
+### Analysis Sample and Observed Novelty
 
-Of the `r nrow(stories)` eligible stories, `r sum(is.na(stories$baseline_creativity))` were excluded because the writers lacked a baseline creativity score. The analysis included `r nrow(analysis_data)` stories, one per writer.
+Of the `r nrow(stories)` eligible stories, `r sum(is.na(stories$baseline_creativity))` were excluded because the writers lacked a baseline creativity score. The analysis included `r nrow(analysis_data)` stories. [Table 1](#table-1) shows the descriptive statistics by group.
 
-@tbl-descriptive-table summarizes baseline creativity and reader-rated novelty by assigned AI group.
+::: {#table-1 .apa-display}
+**Table 1**
+
+*Descriptive Statistics by Assigned AI Access*
 
 ```{r}
-#| label: tbl-descriptive-table
-#| tbl-cap: Descriptive statistics by assigned AI group
+#| label: descriptive-table
 #| echo: false
-knitr::kable(
-  group_summary,
-  col.names = c(
-    "Assigned AI access", "Stories", "Creativity mean", "Creativity SD",
-    "Novelty mean", "Novelty SD"
-  ),
-  digits = 2
-)
+group_summary |>
+  gt() |>
+  cols_label(
+    ai_group = "Assigned AI access",
+    n = md("*n*"),
+    mean_creativity = md("DAT *M*"),
+    sd_creativity = md("DAT *SD*"),
+    mean_novelty = md("Novelty *M*"),
+    sd_novelty = md("Novelty *SD*")
+  ) |>
+  fmt_number(columns = c(mean_creativity, sd_creativity, mean_novelty, sd_novelty), decimals = 2)
 ```
 
-Mean novelty was `r sprintf("%.2f", group_summary$mean_novelty[1])` in the no-AI group, `r sprintf("%.2f", group_summary$mean_novelty[2])` in the one-idea group, and `r sprintf("%.2f", group_summary$mean_novelty[3])` in the up-to-five-ideas group. The up-to-five-ideas group had the highest observed mean, and scores overlapped across all three groups (@fig-observed-novelty).
+*Note.* DAT = Divergent Association Task. Novelty is the mean of the readers’ ratings for each story.
+:::
+
+Mean novelty was `r sprintf("%.2f", group_summary$mean_novelty[1])` in the no-AI group, `r sprintf("%.2f", group_summary$mean_novelty[2])` in the one-idea group, and `r sprintf("%.2f", group_summary$mean_novelty[3])` in the up-to-five-ideas group. Scores overlapped across the groups ([Figure 1](#figure-1)).
+
+::: {#figure-1 .apa-display}
+**Figure 1**
+
+*Observed Reader-Rated Novelty by Assigned AI Access*
 
 ```{r}
 #| label: fig-observed-novelty
-#| fig-cap: Observed reader-rated novelty by assigned AI group. Each dot represents one story and each diamond marks a group mean.
-#| fig-alt: Three groups of story novelty scores with considerable overlap. The mean is highest for the group offered up to five ideas.
+#| fig-alt: Story novelty scores overlap across the three groups. The highest group mean is for writers offered up to five ideas.
 #| fig-width: 7
 #| fig-height: 4.5
 #| echo: false
 novelty_by_group
 ```
 
-### 2. Sequential model comparison
+*Note.* Each dot shows one story. Diamonds mark group means.
+:::
 
-I fit all three models using the same `r nrow(analysis_data)` stories. Each F-test in @tbl-model-comparison compares a model with the one immediately above it.
+### Model Comparisons
+
+Adding assigned AI group improved fit, *F*(`r model_comparison$df1[2]`, `r model_comparison$df2[2]`) = `r sprintf("%.2f", model_comparison$f_value[2])`, *p* `r comparison_p[2]`. Adjusted *R*² rose from `r adjusted_r2_text[1]` to `r adjusted_r2_text[2]`. Adding the interaction produced little further improvement, *F*(`r model_comparison$df1[3]`, `r model_comparison$df2[3]`) = `r sprintf("%.2f", model_comparison$f_value[3])`, *p* `r comparison_p[3]`. [Table 2](#table-2) shows the model comparisons.
+
+::: {#table-2 .apa-display}
+**Table 2**
+
+*Fit and Comparison of the Linear Regression Models*
 
 ```{r}
-#| label: tbl-model-comparison
-#| tbl-cap: Fit and comparison of the three linear regression models
+#| label: model-comparison-table
 #| echo: false
-options(knitr.kable.NA = "—")
-knitr::kable(
-  model_comparison,
-  col.names = c("Model", "Adjusted R²", "AIC", "BIC", "Numerator df", "Denominator df", "F", "p"),
-  digits = c(0, 4, 2, 2, 0, 0, 2, 3)
-)
+model_comparison |>
+  mutate(
+    adjusted_r2 = adjusted_r2_text,
+    p_value = sub("= ", "", comparison_p, fixed = TRUE)
+  ) |>
+  gt() |>
+  cols_label(
+    model = "Model",
+    adjusted_r2 = md("Adjusted *R*²"),
+    aic = "AIC",
+    bic = "BIC",
+    df1 = md("Numerator *df*"),
+    df2 = md("Denominator *df*"),
+    f_value = md("*F*"),
+    p_value = md("*p*")
+  ) |>
+  fmt_number(columns = c(aic, bic, f_value), decimals = 2, use_seps = FALSE) |>
+  fmt_integer(columns = c(df1, df2)) |>
+  sub_missing(missing_text = "—")
 ```
 
-Adding assigned AI group improved fit modestly. Adjusted $R^2$ rose from `r sprintf("%.4f", model_comparison$adjusted_r2[1])` to `r sprintf("%.4f", model_comparison$adjusted_r2[2])`, and the comparison gave $p =$ `r sprintf("%.3f", model_comparison$p_value[2])`. Adding the interaction produced little further improvement ($p =$ `r sprintf("%.3f", model_comparison$p_value[3])`).
+*Note.* Each *F* test compares the model in that row with the model above it. Lower AIC and BIC values indicate a better balance of fit and model complexity.
+:::
 
-AIC favoured Model 2. BIC penalized the additional terms more heavily and favoured Model 1. Both criteria ranked Model 2 ahead of Model 3. I used Model 2 to estimate the AI-group differences because they were the focus of the research question and the interaction comparison provided little evidence for different slopes.
+AIC favoured Model 2 because the improvement in fit offset its penalty for the two extra AI-group terms. BIC applied a larger penalty at this sample size and favoured Model 1. Both criteria ranked Model 2 ahead of Model 3. I used Model 2 to estimate the AI-group differences because those differences were central to the research question and the interaction added little to model fit.
 
-### 3. Model diagnostics
+### Model Diagnostics
 
-For Model 2, the residuals had a similar spread across the range containing most fitted scores. In the normal Q–Q plot, the points followed the reference line through most of the distribution, with some departure at the tails. This suggested that the residuals were approximately normal (see [Figure 2](#figure-2)).
+For Model 2, there was no clear pattern in the spread of residuals across fitted values. The normal Q–Q plot showed close agreement with the reference line through most of the distribution, with some departure at the tails ([Figure 2](#figure-2)).
 
-::: {#figure-2}
+::: {#figure-2 .apa-display}
 **Figure 2**
 
 *Normal Q–Q Plot for Model 2*
@@ -104,36 +158,46 @@ For Model 2, the residuals had a similar spread across the range containing most
 ```{r}
 #| label: model2-normal-qq
 #| echo: false
-#| fig-align: left
 #| fig-width: 6
 #| fig-height: 4
-#| fig-alt: Standardized residuals closely follow a diagonal reference line through the middle of the distribution, with some departure at the ends.
-plot_model2_qq()
+#| fig-alt: Standardized residuals follow a diagonal line through the middle of the distribution, with some departure at the ends.
+plot(model2, which = 2, id.n = 0, caption = rep("", 6), sub.caption = "")
 ```
 
-*Note.* The dotted line is the normal reference line. Points near the line are consistent with an approximately normal distribution of residuals.
+*Note.* The dotted line is the normal reference line.
 :::
 
-### 4. Regression estimates and predicted novelty
+### Regression Estimates and Predicted Novelty
 
-@tbl-model-estimates shows the estimates from Model 2, with the no-AI group as the reference.
+At the same baseline creativity score, the one-idea group scored an estimated `r sprintf("%.2f", model2_estimates$estimate[3])` novelty points higher than the no-AI group, 95% CI [`r sprintf("%.2f", model2_estimates$lower_95[3])`, `r sprintf("%.2f", model2_estimates$upper_95[3])`], *p* `r estimate_p[3]`. The up-to-five-ideas group scored an estimated `r sprintf("%.2f", model2_estimates$estimate[4])` points higher, 95% CI [`r sprintf("%.2f", model2_estimates$lower_95[4])`, `r sprintf("%.2f", model2_estimates$upper_95[4])`], *p* `r estimate_p[4]`. Full estimates appear in [Table 3](#table-3).
+
+::: {#table-3 .apa-display}
+**Table 3**
+
+*Regression Estimates From Model 2*
 
 ```{r}
-#| label: tbl-model-estimates
-#| tbl-cap: Regression estimates for Model 2
+#| label: model-estimates-table
 #| echo: false
-knitr::kable(
-  model2_estimates,
-  col.names = c("Predictor", "Estimate", "95% CI lower", "95% CI upper", "p"),
-  digits = 3
-)
+model2_estimates |>
+  mutate(p_value = sub("= ", "", estimate_p, fixed = TRUE)) |>
+  gt() |>
+  cols_label(
+    term = "Predictor",
+    estimate = md("*b*"),
+    lower_95 = "95% CI lower",
+    upper_95 = "95% CI upper",
+    p_value = md("*p*")
+  ) |>
+  fmt_number(columns = c(estimate, lower_95, upper_95), decimals = 3)
 ```
 
-At the same baseline creativity score, the one-idea group was estimated to score `r sprintf("%.2f", model2_estimates$estimate[3])` novelty points higher than the no-AI group. The up-to-five-ideas group was estimated to score `r sprintf("%.2f", model2_estimates$estimate[4])` points higher. The 95% confidence interval included zero for the one-idea comparison and was entirely above zero for the up-to-five-ideas comparison.
+*Note.* The no-AI group is the reference. Coefficients are unstandardized. CI = confidence interval.
+:::
 
-Across the three groups, a 10-point higher baseline creativity score was associated with `r sprintf("%.2f", 10 * model2_estimates$estimate[2])` points higher predicted novelty. The earlier model comparison provided little evidence that the AI-group differences varied with baseline creativity. [Figure 3](#figure-3) shows the predicted scores from the shared-slope model.
+Holding assigned AI group constant, a 10-point higher baseline creativity score was associated with `r sprintf("%.2f", 10 * model2_estimates$estimate[2])` points higher predicted novelty. [Figure 3](#figure-3) shows the predicted scores from Model 2.
 
-::: {#figure-3}
+::: {#figure-3 .apa-display}
 **Figure 3**
 
 *Predicted Story Novelty by Baseline Creativity and Assigned AI Access*
@@ -141,12 +205,26 @@ Across the three groups, a 10-point higher baseline creativity score was associa
 ```{r}
 #| label: model2-predicted-novelty
 #| echo: false
-#| fig-align: left
 #| fig-width: 7
 #| fig-height: 4.5
-#| fig-alt: Three parallel lines show higher predicted novelty at higher baseline creativity scores. At the same creativity score, the up-to-five-ideas group has the highest predicted novelty, followed by the one-idea and no-AI groups.
+#| fig-alt: Three parallel lines show higher predicted novelty at higher baseline creativity scores. The up-to-five-ideas group has the highest predicted novelty throughout the shared range.
 predicted_novelty_plot
 ```
 
-*Note.* Each line spans the observed baseline creativity scores for its assigned group. Model 2 estimates a common slope, so the vertical gaps between the groups are constant.
+*Note.* Each line spans the observed baseline creativity scores for its assigned group. Model 2 estimates a common slope.
+:::
+
+## Discussion
+
+The results provided the clearest support for my first prediction in the group offered up to five AI ideas. Readers rated those stories as modestly more novel than stories by writers offered no ideas. The estimate for offering one idea was also positive, and its confidence interval included zero. A direct comparison of the two AI groups would help clarify how much the number of available ideas mattered.
+
+I expected AI access to make a larger difference for writers with lower baseline creativity scores. The interaction test gave little evidence for that prediction. Doshi and Hauser [-@doshi2024] reported larger gains among writers with lower scores. Their analysis used individual ratings and accounted for repeated ratings by the same reader when estimating uncertainty. I averaged the ratings so that each story contributed one score and carried equal weight. That difference in approach may help explain the different patterns of evidence.
+
+Random assignment supports interpreting the group differences as effects of offering AI ideas under voluntary use. Readers rated the stories before learning about AI involvement. Each reader could rate several stories, so their rating tendencies could carry across story averages. The confidence intervals from the story-level regression assume that the averages are independent.
+
+The findings apply most directly to brief, prompted adventure stories written by U.K.-based online participants. The baseline task measures how distinct a writer’s word choices are, and the outcome measures how novel readers found the finished story. For a similar writing exercise, offering several optional AI ideas may modestly improve reader-rated novelty. The evidence for tailoring the offer to writers by their baseline creativity scores is limited.
+
+## References
+
+::: {#refs}
 :::
