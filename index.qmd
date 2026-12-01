@@ -169,7 +169,7 @@ plot(model2, which = 2, id.n = 0, caption = rep("", 6), sub.caption = "")
 
 ### Regression Estimates and Predicted Novelty
 
-At the same baseline creativity score, the one-idea group scored an estimated `r sprintf("%.2f", model2_estimates$estimate[3])` novelty points higher than the no-AI group, 95% CI [`r sprintf("%.2f", model2_estimates$lower_95[3])`, `r sprintf("%.2f", model2_estimates$upper_95[3])`], *p* `r estimate_p[3]`. The up-to-five-ideas group scored an estimated `r sprintf("%.2f", model2_estimates$estimate[4])` points higher, 95% CI [`r sprintf("%.2f", model2_estimates$lower_95[4])`, `r sprintf("%.2f", model2_estimates$upper_95[4])`], *p* `r estimate_p[4]`. Full estimates appear in [Table 3](#table-3).
+At the same baseline creativity score, the one-idea group scored an estimated `r sprintf("%.2f", model2_estimates$estimate[3])` novelty points higher than the no-AI group, 95% CI \[`r sprintf("%.2f", model2_estimates$lower_95[3])`, `r sprintf("%.2f", model2_estimates$upper_95[3])`\], *p* `r estimate_p[3]`. The up-to-five-ideas group scored an estimated `r sprintf("%.2f", model2_estimates$estimate[4])` points higher, 95% CI \[`r sprintf("%.2f", model2_estimates$lower_95[4])`, `r sprintf("%.2f", model2_estimates$upper_95[4])`\], *p* `r estimate_p[4]`. Full estimates appear in [Table 3](#table-3).
 
 ::: {#table-3 .apa-display}
 **Table 3**
